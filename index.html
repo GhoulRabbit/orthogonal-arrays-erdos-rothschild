@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orthogonal arrays and the Erdős–Rothschild problem for monochromatic cliques · Zirun Nie</title>
+<meta name="description" content="We prove Pikhurko and Staden’s Conjecture 6.1 for four and five colors and determine the exponent for every fixed number of colors at least four and all sufficiently large forbidden clique orders.">
+<meta name="citation_title" content="Orthogonal arrays and the Erdős–Rothschild problem for monochromatic cliques">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/26">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/orthogonal-arrays-erdos-rothschild/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/orthogonal-arrays-erdos-rothschild/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+
+h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
+</head>
+<body><main>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 1.0</p>
+<h1>Orthogonal arrays and the Erdős–Rothschild problem for monochromatic cliques</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University · 26 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/orthogonal-arrays-erdos-rothschild/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/orthogonal-arrays-erdos-rothschild">Repository</a></nav>
+<p>We prove Pikhurko and Staden’s Conjecture 6.1 for four and five colors and determine the exponent for every fixed number of colors at least four and all sufficiently large forbidden clique orders.</p>
+<h2>Original problem</h2>
+<p><a href="https://doi.org/10.1017/fms.2023.117">Pikhurko and Staden, Conjecture 6.1 and Problem 6.2, p. 44</a></p>
+<p>Which graph maximizes the number of four- or five-colorings without a monochromatic K5? How many parts are needed for larger cliques?</p><p>For large n the unique maximizer is T₁₆(n). If two vertex-disjoint copies in the same color are forbidden, it is K₂ joined to T₁₆(n−2). The results extend to different edge-critical graphs of chromatic number five. In general the optimal reduced patterns are index-one orthogonal arrays whenever the required array exists. We give an exponentially accurate count and a uniform order bound for the deficit threshold in unions of nearly extremal graphs.</p>
+<section lang="zh"><h2>正交表与禁单色团的 Erdős–Rothschild 问题</h2><p>Pikhurko 和 Staden 猜想 6.1 的四、五色情形都成立。顶点数充分大时，禁止单色五阶完全图的唯一极值图为均衡完全十六部图。每色改禁两份顶点互不相交的五阶完全图时，唯一极值图在均衡完全十六部图上再添两个彼此相连且与原图全连的顶点。一般情形给出正交表刻画、精确指数及周期因子。问题 6.2 可取 b = 1/2116，最佳常数仍待确定。</p></section>
+<h2>Citation</h2>
+<p class="cite">Zirun Nie. Orthogonal arrays and the Erdős–Rothschild problem for monochromatic cliques. Preprint, version 1.0, 26 December 2026. https://github.com/GhoulRabbit/orthogonal-arrays-erdos-rothschild/tree/v1.0</p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
+<h2>Finite checks</h2><ul><li><a href="check_arrays.py">check_arrays.py</a></li><li><a href="check_rounding.py">check_rounding.py</a></li><li><a href="check_union.py">check_union.py</a></li><li><a href="checks.txt">checks.txt</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/orthogonal-arrays-erdos-rothschild/blob/v1.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+</main></body></html>

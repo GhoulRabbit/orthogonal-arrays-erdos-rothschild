@@ -1,0 +1,16 @@
+d for s=4,...,10: [2, 2, 3, 3, 4, 4, 4]
+12 ordered pairs and 12 ordered triples of orthogonal normalized Latin squares.
+Every free-color subset tested on all 12 arrays. Four- and five-color packing gains verified.
+partition count, S, E[B], E[B^2]: 2627625 16 64/5 16384/65
+partition count, S, E[B], E[B^2]: 2627625 240 192 36864
+partition count, S, E[B], E[B^2]: 2627625 60 48 16704/5
+1 1 9/28 0.32142857142857145
+2 7 305/936 0.32585470085470086
+3 15 198581/602316 0.32969570790083613
+4 25 94835/284988 0.3327683972658498
+5 40 142023/423940 0.335007312355522
+6 63 166751/495720 0.33638142499798274
+7 64 32053685/95157828 0.3368475896696591
+8 66 3999327/11890412 0.3363489002735986
+N, two edge counts, M, Delta: 882 [289027, 289027] 12155/194481 5389/388962
+All comparisons passed.

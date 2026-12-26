@@ -1,0 +1,2110 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sQ}{Q_{s,q}}
+\newcommand{\sF}{F_{s,q}}
+\newcommand{\tbin}[2]{\tbinom{#1}{#2}}
+\DeclareMathOperator{\dist}{dist}
+\hypersetup{pdftitle={Orthogonal arrays and the Erdős--Rothschild problem for monochromatic cliques},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Orthogonal arrays and the Erdős--Rothschild\\ problem for monochromatic cliques\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove Conjecture 6.1 of Pikhurko and Staden and determine
+the Erdős--Rothschild exponent for every fixed number \(s\ge4\)
+of colors and all sufficiently large forbidden clique orders \(q+1\).
+For four and five colors, the unique extremal graph for a
+monochromatic \(K_5\) is \(T_{16}(n)\), and for two vertex-disjoint
+copies in one color it is \(K_2\vee T_{16}(n-2)\), for all large \(n\).
+Our general result identifies the optimal reduced patterns with
+index-one orthogonal arrays of strength
+\(d=(1-\exp(-e^{-\gamma}))s+O(1)\), where \(\gamma\) is Euler's
+constant. It holds whenever the required array exists. The same
+exponent applies to arbitrary forbidden graphs of chromatic number
+\(q+1\), one for each color. When each has a critical edge,
+every large extremal graph is complete \(q^d\)-partite with bounded
+deviations from equal sizes. We determine the count up to exponentially
+small relative error, including the linear term and periodic factor
+when bounded packings are allowed. The proof combines a vertex
+stability estimate with discrete interpolation of the loss from
+missing colors. For Problem 6.2 of Pikhurko and Staden on unions
+of two \(K_5\)-free graphs we prove that \(b=1/2116\) suffices.
+
+\section{The extremal problem and its optimal patterns}
+
+For a finite simple graph \(G\), let \(\sF(G)\) count the maps from its edges to
+\([s]=\{1,\ldots,s\}\) with no monochromatic copy of \(K_{q+1}\).
+Write \(\sF(n)\) for the maximum of \(\sF(G)\) over all graphs of order \(n\).
+Let \(T_r(n)\) be the complete \(r\)-partite graph whose part sizes
+differ by at most one. All logarithms are natural.
+
+Erdős and Rothschild asked how large this count can be.
+With two or three colors the Turán graph \(T_q(n)\) is optimal for all
+sufficiently large \(n\) \cite{ABKS}. With four colors even the number
+of parts changes. For forbidden \(K_4\) the answer is \(T_9(n)\) \cite{PY}.
+For forbidden \(K_5\), Pikhurko and Staden
+\cite[Conjecture~6.1]{PS} proposed the same extremal graph for four
+and five colors. Their proposed route requires controlling the union
+of two nearly extremal \(K_5\)-free graphs. For the counting problem we allow an error in
+that union and charge it to the two individual edge deficits.
+We return to their Problem~6.2 in Section~\ref{sec:union}. For
+two \(K_5\)-free graphs the Turán bound for the union holds with
+no error whenever their combined deficit from \(3n^2/4\) is at most \(n^2/4232\).
+For any number of graphs the threshold has order \(R^{-2}\) with
+absolute constants, where \(R=\prod_a q_a\) if graph \(a\) excludes
+\(K_{q_a+1}\).
+
+\begin{theorem}\label{thm:k5}
+For \(s=4,5\) and all sufficiently large \(n\), the unique graph
+attaining \(F_{s,4}(n)\) is \(T_{16}(n)\), up to isomorphism.
+\end{theorem}
+
+Here is the four-color example. Take the points of the affine plane
+of order four as the parts. Choose four parallel classes of lines,
+one for each color. A pair of points may use a color precisely when
+the points are on different lines of that class. Each color is
+four-partite, so every choice from the indicated lists works. Of the
+other fifteen points, twelve share a chosen line with a given point
+and three do not. Thus the exponential rate per pair is
+\[
+ \frac{12\log 3+3\log 4}{16}.
+\]
+Using the fifth parallel class gives four choices on every pair of
+distinct parts. Even if these patterns are optimal, the finite
+problem still requires comparing sums over all their labelings.
+For four colors a fixed labeling rewards placing larger parts on
+one of the unused lines. In Section~\ref{sec:k5} we average over
+the unused lines and prove a uniform strict gap by a second moment
+calculation.
+
+\subsection{The strength of the array}
+
+An index-one orthogonal array of strength \(d\) on \(s\) columns
+with \(q\) symbols is a set \(\calA\subseteq[q]^s\) in which
+projection onto any \(d\) columns gives a bijection onto \([q]^d\).
+Its \(r=q^d\) rows will index the parts. Between distinct rows \(x,y\)
+the permitted colors are
+\begin{equation}\label{eq:palette}
+ \phi_{\calA}(x,y)=\{c\in[s]:x_c\ne y_c\}.
+\end{equation}
+Every color graph is complete \(q\)-partite. Two distinct rows agree
+in at most \(d-1\) coordinates.
+
+To see why the strength depends on \(s\), suppose that a pair is
+missing \(j\) colors. Its loss relative to \(s\) choices is
+\[
+ g(j)=\log \frac{s}{\max\{1,s-j\}},\qquad 0\le j\le s.
+\]
+The value at \(s\) accounts for pairs inside a part, on which no edge
+is placed. For \(1\le i<s\) let
+\[
+ b_i=\sum_{j=0}^i(-1)^{i-j}\binom ij g(j),\qquad
+ B_h=\sum_{i=1}^h\binom si b_i,\quad B_0=0 .
+\]
+We shall prove that there is a unique \(d\) with
+\begin{equation}\label{eq:cut}
+ B_{d-1}<\log s<B_d .
+\end{equation}
+Set \(a_i=b_i\) for \(i<d\), and define
+\begin{equation}\label{eq:coeff}
+ a_d=\frac{\log s-B_{d-1}}{\binom sd},\qquad
+ \sQ=\log s-\sum_{i=1}^d a_i\binom si q^{-i}.
+\end{equation}
+The polynomial \(\sum_i a_i\binom ji\) lies below \(g(j)\), with
+equality precisely at \(0,\ldots,d-1,s\). These are the possible
+agreement counts in \eqref{eq:palette}, including the diagonal.
+For \(s=4,5\) the strength is two. For \(s=6,7\) it is three.
+The change occurs because at six colors even the full quadratic
+interpolant falls short of \(g(s)\).
+
+\subsection{The general result}
+
+A pattern is a list \(\phi(x,y)\subseteq[s]\) on each unordered pair
+of a finite set \(V\), with \(\phi(x,x)=\varnothing\). It is feasible
+if \(G_c=\{xy:c\in\phi(x,y)\}\) is \(K_{q+1}\)-free for each \(c\).
+A positive probability vector \(\mu\) on \(V\) gives the entropy
+\[
+ \HH(\phi,\mu)=\EE \log\max\{1,|\phi(X,Y)|\},
+ \qquad X,Y\ \text{independent with law }\mu .
+\]
+A pattern is reduced here if every off-diagonal list has size at least
+two, as in Problem \(Q^*\) of \cite{PS}. Splitting a point into
+several copies with empty mutual lists, unchanged external lists
+and the same total mass preserves entropy.
+
+\begin{theorem}\label{thm:main}
+Let \(s\ge4,\ q\ge2\). Suppose an index-one array of strength \(d(s)\)
+on \(s\) columns with \(q\) symbols exists. Then
+\begin{equation}\label{eq:ent}
+ \lim_{n\to\infty}\frac{\log \sF(n)}{\binom n2}
+ = \max_{\phi,\mu}\HH(\phi,\mu)=\sQ .
+\end{equation}
+The maximizers are the uniform array patterns \eqref{eq:palette}
+and their splittings. The reduced maximizers have the strong
+extension property of \cite[Definition~1.2]{PS}.
+
+For all sufficiently large \(n\), every extremal graph is complete
+\(r\)-partite with \(r=q^d\) and all part sizes \(n/r+O_{s,q}(1)\).
+There are constants \(C_t>0\) for \(t\in\ZZ/r\ZZ\) and \(c>0\) such that
+\begin{equation}\label{eq:factor}
+ \sF(n)=C_{n\bmod r}\exp(\sQ n^2/2)(1+O(e^{-cn})) .
+\end{equation}
+Section~\ref{sec:round} gives a finite formula for all \(C_t\).
+For a constant \(c_s>0\) depending only on \(s\), the unique extremal
+graph is \(T_r(n)\) whenever \(\dist(n,r\ZZ)\le c_s q\) and \(n\) is
+sufficiently large.
+\end{theorem}
+
+More generally let \(\mathbf H=(H_1,\ldots,H_s)\) be fixed graphs,
+all of chromatic number \(q+1\). Write \(F_{\mathbf H}(G)\) for the
+number of colorings avoiding a copy of \(H_a\) in color \(a\) for
+every \(a\), and \(F_{\mathbf H}(n)\) for its maximum. All forbidden
+copies are ordinary subgraphs. We call a graph edge-critical here
+if deleting some edge lowers its chromatic number.
+
+\begin{theorem}\label{thm:critical}
+Under the array hypothesis of Theorem~\ref{thm:main}, the exponent
+in \eqref{eq:ent} and the quantitative stability bounds of
+Corollary~\ref{cor:graphs} hold for \(F_{\mathbf H}\).
+If every \(H_a\) is edge-critical, the conclusions on extremal graphs
+and the estimate \eqref{eq:factor} also hold, with the same \(C_t\).
+In particular the conclusion of Theorem~\ref{thm:k5} holds for
+arbitrary edge-critical forbidden graphs of chromatic number five,
+which may differ from color to color.
+\end{theorem}
+
+Section~\ref{sec:packing} treats the further case where we forbid
+\(k_a+1\) vertex-disjoint copies of \(H_a\) in color \(a\) for fixed
+integers \(k_a\ge0\). We determine both the linear term in the
+logarithm and the periodic factor that remains after it is removed.
+For two disjoint copies of \(K_5\) in one color the unique extremal
+graph in four and five colors is the join of \(K_2\) and
+\(T_{16}(n-2)\), for large \(n\). In four colors the linear term
+alone leaves a tie between one and two exceptional vertices.
+The number of different ways to attach these vertices to the
+ordinary parts resolves the tie.
+
+The array hypothesis holds for every fixed \(s\) and all sufficiently
+large integers \(q\). Indeed, apply Keevash's partite decomposition
+theorem \cite[Theorem~1.7]{Keevash} to the complete blowup of the
+complete \(d\)-uniform hypergraph on \(s\) vertices, with \(q\) points
+in each part. All partite edge densities are one. For a fixed
+transversal on \(j\le d\) parts, the number of extensions onto any
+prescribed \(d\) parts containing them is \(q^{d-j}\).
+This verifies typicality and balance. Each transversal copy in the
+decomposition gives one row, and the decomposition condition is
+exactly the projection bijection.
+
+For a prime power \(q\) and \(s\le q+1\), one may instead evaluate
+all polynomials of degree less than \(d\) over the field of order \(q\)
+at \(s\) distinct points of the projective line, using the coefficient
+of degree \(d-1\) at infinity. Interpolation proves the array property.
+Taking columnwise pairs of symbols also multiplies orders for any two
+arrays with the same \(s,d\).
+
+For cliques the reduction to a finite optimization is due to
+Pikhurko, Staden and Yilma \cite{PSY}. Pikhurko and Staden's
+exactness theorem \cite[Theorem~1.6]{PS} converts strong extension
+into an exact structural statement. For a single edge-critical
+forbidden graph and two or three colors, Alon, Balogh, Keevash and
+Sudakov \cite[Theorem~3.2]{ABKS} obtained the Turán graph.
+We give a direct argument for the array case that works for
+different forbidden graphs and recovers the host partition even
+when the count falls short of the maximum by an exponential factor.
+For general residues the finite formula identifies the maximizing
+part sizes up to possible ties in the leading factor.
+Theorem~\ref{thm:k5} resolves every residue in the two conjectured
+cases.
+
+\section{Discrete interpolation of the color loss}\label{sec:interp}
+
+\begin{lemma}\label{lem:coeff}
+For every \(s\ge4\), the index \(d\) in \eqref{eq:cut} exists,
+\(2\le d\le s-1\), and \(0<a_d<b_d\). All the coefficients \(a_i\)
+are positive. For \(j\in\{0,\ldots,s\}\),
+\begin{equation}\label{eq:minorant}
+ P(j):=\sum_{i=1}^d a_i\binom ji\le g(j),
+ \qquad P(j)=g(j)\ \Longleftrightarrow\ j<d\ \text{or}\ j=s .
+\end{equation}
+For \(s\ge7\) one has \(d\le s-4\).
+\end{lemma}
+
+\begin{proof}
+For \(j<s\), integrating \(x^{u-1}\) first over \(x\in(0,1)\) and
+then over \(s-j\le u\le s\) gives
+\[
+ g(j)=\int_0^1 \frac{x^{s-j-1}-x^{s-1}}{-\log x}\,dx .
+\]
+Taking differences yields
+\begin{equation}\label{eq:beta}
+ b_i=\int_0^1\frac{x^{s-i-1}(1-x)^i}{-\log x}\,dx>0
+ \qquad (1\le i<s).
+\end{equation}
+Now \(B_1=s\log(s/(s-1))<\log s\), since
+\((1+1/(s-1))^{s-1}<e<s-1\). Binomial inversion gives
+\(g(j)=\sum_{i=1}^j\binom ji b_i\) for \(j<s\), whence
+\(B_{s-1}>g(s-1)=\log s\).
+
+There is no equality at the crossing. Indeed, for \(1\le h<s\),
+the alternating partial binomial sum gives
+\[
+ \log s-B_h
+ =\sum_{j=0}^h (-1)^{h-j}\binom sj
+       \binom{s-j-1}{h-j}\log(s-j).
+\]
+Exponentiating produces a rational number with nonzero \(2\)-adic valuation. At least one of the integers \(s-j\) is even, and all
+even terms have the same sign in the displayed sum. This proves
+\eqref{eq:cut}. Binomial inversion, the strict decrease from \(b_d\)
+to \(a_d\), and the choice of \(P(s)\) prove \eqref{eq:minorant}.
+
+Since \(x/(1-x)\le1/(-\log x)\), equation~\eqref{eq:beta} gives
+\(\binom si b_i\ge1/i\). For \(s\ge8\),
+\(\sum_{i=1}^{s-4}1/i>\log s\). This holds at eight and the
+difference increases thereafter. The small values are recorded
+below. The entries in the last two columns are strict lower bounds.
+\[
+\begin{array}{c|c|cc}
+ s& d&\log s-B_{d-1}&B_d-\log s\\ \hline
+ 4&2&0.235&0.471\\
+ 5&2&0.493&0.151\\
+ 6&3&0.085&0.388\\
+ 7&3&0.275&0.167
+\end{array}
+\]
+For instance, at six the first difference is
+\(\log6-6\log(6/5)-15\log(25/24)\).
+All numerical intervals here and below follow by summing
+\(2\sum_{j=0}^{59}u^{2j+1}/(2j+1)\) for \(\log x\), with
+\(u=(x-1)/(x+1)\) and error at most
+\(2|u|^{121}/(121(1-u^2))\), for \(1\le x\le7\).
+\end{proof}
+
+The position of the crossing has a limit on the scale of \(s\).
+This determines the exponent in the number \(q^d\) of parts.
+
+\begin{proposition}\label{prop:strength}
+As \(s\to\infty\),
+\[
+ d(s)=\rho s+O(1),\qquad
+ \rho=1-\exp(-e^{-\gamma})=0.42962399\ldots,
+\]
+where \(\gamma\) is Euler's constant.
+\end{proposition}
+
+\begin{proof}
+Fix \(0<\theta<1\). For \(i\le\theta s\), take \(X\) with beta
+density proportional to \(x^{s-i-1}(1-x)^{i-1}\) on \((0,1)\).
+Let \(f(x)=(1-x)/(-\log x)\), extended continuously at both ends.
+Equation~\eqref{eq:beta} becomes
+\[
+ \binom si b_i=\frac{s}{i(s-i)}\EE f(X).
+\]
+The mean is \(u=1-i/s\) and the variance is \(i(s-i)/(s^2(s+1))\).
+Uniformly for \(u\ge1-\theta\) and \(0\le x\le1\), the error in
+the linear Taylor approximation to \(f(x)\) at \(u\) is
+\(O_\theta((x-u)^2)\). On \([(1-\theta)/2,1]\) the second derivative
+is bounded, and on the remaining interval \(|x-u|\) is bounded
+below. Consequently
+\[
+ \binom si b_i=\frac{1}{s(1-i/s)(-\log(1-i/s))}
+                  +O_\theta(s^{-2}).
+\]
+Subtract \(1/i\) and sum. The function
+\[
+ h(t)=\frac{1}{(1-t)(-\log(1-t))}-\frac1t
+\]
+extends smoothly to zero and has antiderivative
+\(\log((-\log(1-t))/t)\) vanishing there. Using the harmonic sum
+and a Riemann sum with error \(O(1/s)\) gives
+\[
+ B_m=\log s+\gamma+\log(-\log(1-m/s))+O(1/s)
+\]
+uniformly for \(m/s\) in compact subintervals of \((0,1)\).
+The last two main terms sum to zero at \(\rho\) and have strictly
+positive derivative there as a function of \(m/s\). Applying the
+estimate first on either side of \(\rho\) and then at the two
+consecutive indices in \eqref{eq:cut} proves the claim.
+\end{proof}
+
+\section{Common nonedges and vertex stability}\label{sec:vertex}
+
+We use ordered pairs sampled independently, so every diagonal pair
+counts as a nonedge. For a \(K_{q+1}\)-free graph \(G\) on a finite
+probability space \((V,\mu)\) with positive masses, put
+\[
+ p(v)=\mu\{w:vw\notin E(G)\},\qquad
+ \delta=\sum_v\mu(v)p(v)-1/q .
+\]
+The Turán inequality is \(\delta\ge0\). We need two kinds of control
+on \(G\). By the edge stability theorem of Füredi \cite{Furedi},
+there is a partition into at most \(q\) sets with total ordered
+internal edge mass at most \(\delta\). For rational weights this
+follows by replacing points by independent sets of proportional
+sizes. If such a partition splits a set of copies, assigning each
+original vertex independently to a class with its observed
+proportions preserves the expected internal edge mass. The finite
+number of partitions then gives the assertion for real weights by
+continuity. The same blowup argument gives the weighted Turán
+inequality. When \(\delta=0\), the partition is independent, its
+classes all have mass \(1/q\), and every cross pair is an edge.
+Indeed the sum of squared class masses is already at least \(1/q\).
+
+For intersections involving many colors, an internal edge error
+of order \(\delta\) at every order would be too expensive. We instead
+delete a small set of vertices. The next estimate is uniform in
+the number of classes.
+
+\begin{theorem}[Vertex stability]\label{thm:vertex}
+There is a set of mass at most \(4q\delta\) whose deletion makes
+\(G\) \(q\)-partite.
+\end{theorem}
+
+\begin{proof}
+Independently assign vertex \(v\) an exponential clock of rate
+\(\mu(v)\). Include \(v\) in \(C\) if its clock is first among its
+nonneighbors, including itself. Nonadjacent vertices cannot both
+be first, so \(C\) is a clique. This is the weighted random-order
+argument for the Caro--Wei bound in the complement.
+The probability of inclusion is \(\mu(v)/p(v)\), giving
+\begin{equation}\label{eq:clock}
+ \EE\sum_{v\in C}p(v)=1,\qquad
+ \EE|C|=\sum_v\frac{\mu(v)}{p(v)} .
+\end{equation}
+Put \(x_v=qp(v)\), and write
+\[
+ D=1-\EE|C|/q,\qquad
+ V_0=\sum_v\mu(v)\frac{(x_v-1)^2}{x_v}.
+\]
+Expanding the square gives the exact identity
+\begin{equation}\label{eq:split}
+ D+V_0=q\delta .
+\end{equation}
+Both terms are nonnegative. The set \(B=\{v:x_v>2\}\) has mass
+at most \(2V_0\), since \((x-1)^2/x\ge1/2\) for \(x\ge2\).
+
+Starting from \(C\), enlarge the current clique \(A\) by either of
+two operations whenever possible. Add a vertex outside \(B\) joined
+to all of \(A\), or replace one member \(a\) by two adjacent vertices
+outside \(B\) joined to every member of \(A\setminus\{a\}\).
+In the second operation both new vertices are outside \(A\).
+Each operation increases the size by one and increases the sum of
+the nonneighbor masses by at most \(4/q\). For the final clique \(A\),
+\begin{equation}\label{eq:augment}
+ \sum_{a\in A}p(a)\le\sum_{v\in C}p(v)+4(q-|C|)/q .
+\end{equation}
+
+Every vertex outside \(B\) misses at least one member of \(A\).
+The vertices outside \(B\) missing precisely \(a\) form an independent
+set. An edge there would allow the second operation, since \(a\)
+itself is nonadjacent to every vertex of this set.
+Delete \(B\) and the vertices outside \(B\) missing at least two
+members of \(A\). The mass of the latter set is at most
+\(\sum_{a\in A}p(a)-(1-\mu(B))\), by counting missed incidences.
+By \eqref{eq:clock} and \eqref{eq:augment}, the expected total
+deleted mass is at most \(2\mu(B)+4D\le4q\delta\).
+Some outcome gives the required partition.
+\end{proof}
+
+The dependence on \(q\) is necessary. Join \(q-2\) independent sets
+of mass \(1/q\) each to a balanced blowup of the five-cycle of total
+mass \(2/q\), with all pairs between the independent sets present.
+The clique number is \(q\), the deficit is \(2/(5q^2)\), and at least
+\(2/(5q)\) mass must be deleted. As long as every original class
+survives the chromatic number is \(q+1\).
+
+For \(s\) graphs \(G_c\) on the same probability space, let \(M_J\)
+be the probability of a simultaneous nonedge in all colors
+\(c\in J\). Write \(\delta_c=M_{\{c\}}-1/q\).
+
+\begin{lemma}\label{lem:joint}
+If all \(G_c\) are \(K_{q+1}\)-free, then for \(|J|=i\ge2\),
+\begin{equation}\label{eq:joint}
+ M_J\ge q^{-i}-\lambda_i\sum_{c\in J}\delta_c,\qquad
+ \lambda_i=\frac{i-1}{i}\min\{1,8q^{1-i}\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(j\in J\). First use Füredi's partitions for the \(i-1\)
+colors other than \(j\) and take their common refinement. Within
+each cell of mass \(w\), nonedges of \(G_j\) have ordered mass
+at least \(w^2/q\) by the weighted Turán inequality. There are
+at most \(q^{i-1}\) cells. Thus the sum is at least \(q^{-i}\),
+from which we subtract at most \(\sum_{c\in J\setminus\{j\}}\delta_c\)
+for internal edges in the other colors.
+
+Alternatively use Theorem~\ref{thm:vertex} for those \(i-1\) colors.
+The union of the deleted sets has mass
+\(u\le4q\sum_{c\in J\setminus\{j\}}\delta_c\).
+Now the cells in the remaining set are independent in every one
+of these colors. The same argument gives
+\(M_J\ge(1-u)^2q^{-i}\ge(1-2u)q^{-i}\).
+Take the better coefficient and average over \(j\in J\).
+\end{proof}
+
+\section{The extremal entropy and the strong extension property}
+
+\begin{lemma}\label{lem:margin}
+If \(q\ge5\) or \(4\le s\le6\), then
+\begin{equation}\label{eq:margin}
+ \kappa:=a_1-\sum_{i=2}^d a_i\binom{s-1}{i-1}\lambda_i>0.
+\end{equation}
+These alternatives include every pair \(s,q\) for which the array
+in Theorem~\ref{thm:main} exists.
+\end{lemma}
+
+\begin{proof}
+For \(s=4,5,6\), we substitute \(\lambda_i\le(i-1)/i\) into
+\eqref{eq:margin}. With \eqref{eq:coeff} this gives, respectively,
+\(\kappa>0.228,\ 0.124,\ 0.051\), using the intervals from
+Lemma~\ref{lem:coeff}.
+
+Suppose \(s\ge7\). If an array exists, fix values in \(d-2\)
+columns and keep only the rows with these values. The remaining
+\(s-d+2\) columns form a strength-two array on \(q^2\) rows.
+For a fixed row the other \(q-1\) rows agreeing with it in any
+given column are disjoint from the corresponding sets for every
+other column. Thus \((s-d+2)(q-1)\le q^2-1\), so
+\(q\ge s-d+1\ge5\).
+
+For \(q\ge5\), use
+\(-\log x\ge 2(1-x)/(1+x)\) for \(0<x\le1\) in \eqref{eq:beta}.
+Integrating the two beta integrals gives
+\[
+ s\binom{s-1}{i-1}a_i\le
+ s\binom{s-1}{i-1}b_i
+ \le\frac12\left(\frac{s}{s-i}+1\right)=1+\frac{i}{2(s-i)}.
+\]
+At \(i=2\) the last expression is at most \(6/5\). For \(3\le i\le d\)
+it is at most \(1+i/8\) by Lemma~\ref{lem:coeff}. Hence \(s\) times
+the sum in \eqref{eq:margin} is at most
+\[
+ \frac35+\frac{22}{75}+\frac{9}{125}
+       +\sum_{i=5}^{\infty}\frac{i+7}{5^{i-1}}<1 .
+\]
+Here the first three terms use \(i=2,3,4\) respectively, and in
+the tail we use \((1+i/8)(i-1)/i\le(i+7)/8\).
+Since \(s a_1=s\log(s/(s-1))>1\), this proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:max}
+Assume \(q\ge5\) or \(4\le s\le6\). Every feasible pattern satisfies
+\(\HH(\phi,\mu)\le\sQ\). Equality holds precisely for uniform
+index-one array patterns and their splittings.
+\end{proposition}
+
+\begin{proof}
+Let \(Y_0=s-|\phi(X,Y)|\) be the number of missing colors on the
+random pair. The expectation of \(\binom{Y_0}{i}\) is
+\(\sum_{|J|=i}M_J\). Write
+\[
+ R_J=M_J-q^{-i}+\lambda_i\sum_{c\in J}\delta_c
+ \quad (|J|=i\ge2).
+\]
+Substituting \eqref{eq:coeff} gives the identity
+\begin{equation}\label{eq:gap}
+ \sQ-\HH(\phi,\mu)
+ =\EE(g-P)(Y_0)+\kappa\sum_c\delta_c+
+       \sum_{i=2}^d a_i\sum_{|J|=i}R_J .
+\end{equation}
+The three terms are nonnegative by Lemmas~\ref{lem:coeff},
+\ref{lem:joint} and \ref{lem:margin}.
+
+At equality, \(\delta_c=0\) makes each \(G_c\) complete \(q\)-partite
+with equal class masses. Give each vertex its word of class labels
+in \([q]^s\). For every \(J\) of size \(d\), the sum of the squares of
+the masses of the \(q^d\) projection cells is \(M_J=q^{-d}\).
+Each cell therefore has mass \(q^{-d}\).
+By \eqref{eq:minorant}, two words agreeing in \(d\) positions agree
+everywhere. Thus each cell contains just one word, counting repeated
+copies once. This is precisely the required array with uniform
+weights, allowing splittings.
+
+Conversely, the uniform array has \(M_J=q^{-i}\) for every \(i\le d\)
+and \(Y_0<d\) or \(Y_0=s\) on every pair. It makes all three terms
+zero.
+\end{proof}
+
+In particular the existence condition is necessary for attaining
+the stated upper bound in its whole range of validity. The optimum
+over reduced patterns is attained, since choosing one color on each
+pair bounds their order by a multicolor Ramsey number, and zero
+weights can be discarded. The reduction of \cite{PSY} now gives
+\eqref{eq:ent}. Below we also give a direct counting argument with
+a quantitative stability conclusion.
+
+\begin{proposition}\label{prop:ext}
+Let an additional vertex be joined by feasible lists \(L_x\) to
+the rows of a uniform optimal array, allowing empty or singleton
+lists. Then
+\[
+ \frac1r\sum_{x\in\calA}\log\max\{1,|L_x|\}\le\sQ.
+\]
+At equality there is a row \(w\) with \(L_w=\varnothing\) and
+\(L_x=\phi_{\calA}(w,x)\) for all \(x\ne w\).
+\end{proposition}
+
+\begin{proof}
+For each color \(c\), the new vertex must miss the entire class
+\(x_c=w_c\) for some symbol \(w_c\). Otherwise one neighbor
+from each of the \(q\) classes gives a forbidden clique with
+the new vertex. Thus \(L_x\subseteq\{c:x_c\ne w_c\}\), where
+\(w=(w_1,\ldots,w_s)\) need not yet be a row.
+
+For a uniformly random row \(X\), the number \(J_0\) of agreements
+with \(w\) has
+\(\EE\binom{J_0}i=\binom si q^{-i}\) for \(1\le i\le d\),
+regardless of \(w\). By \eqref{eq:minorant} the larger lists have
+mean log size at most \(\log s-\EE P(J_0)=\sQ\), with the same
+convention for empty lists. At equality, choose any \(d\) columns.
+The unique row agreeing with \(w\) there has at least \(d\)
+agreements and must agree everywhere. Thus \(w\in\calA\).
+All larger lists off \(w\) have size at least \(s-d+1\ge2\), so any
+proper reduction would strictly decrease the objective. The list at
+\(w\) was already forced to be empty.
+\end{proof}
+
+This is the strong extension property for every reduced optimum.
+In particular there is no ambiguity caused by the equal objective
+values of empty and singleton lists.
+
+\section{Stability for patterns and graphs}\label{sec:stable}
+
+Implicit constants below may depend on \(s,q\) and the fixed forbidden graphs. We use the array hypothesis
+of Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:stable}
+Let \(\phi\) be a feasible pattern on \(V\) and \(\mu\) a positive
+probability vector on \(V\). Suppose \(\HH(\phi,\mu)\ge\sQ-\eta\)
+for sufficiently small \(\eta\ge0\).
+After removal of vertices of total mass \(O(\eta)\), the
+remaining vertices can be labeled by rows of a single optimal array
+so that each list is contained in its array list. The total mass
+of ordered pairs with strict containment is \(O(\eta)\), and each
+row has mass \(1/r+O(\sqrt{\eta})\).
+\end{theorem}
+
+\begin{proof}
+From \eqref{eq:gap}, all deficits \(\delta_c\) are \(O(\eta)\),
+\(M_J=q^{-d}+O(\eta)\) for every \(d\)-set of columns, and
+\(\PP(d\le Y_0<s)=O(\eta)\), since the positive values of \(g-P\)
+on this finite set have positive minimum.
+
+Apply Theorem~\ref{thm:vertex} in each color and remove the union
+of the exceptional sets. The remaining mass \(m=1-O(\eta)\)
+has a word labeling such that equal symbols forbid the corresponding
+color. In any column, pairs agreeing in that column have mass at
+least \(m^2/q\), whereas all original pairs missing the color have
+mass \(1/q+O(\eta)\). Thus the mass of remaining pairs missing any
+color beyond the agreements is \(O(\eta)\).
+
+For any \(d\)-set \(J\) of columns write \(w_u\) for the mass of the
+projection cell \(u\in[q]^d\). Then
+\[
+ \sum_u(w_u-m/r)^2\le M_J-m^2/r=O(\eta).
+\]
+Each cell has mass \(1/r+O(\sqrt\eta)\). A pair of distinct words
+in the same cell either has \(d\le Y_0<s\) or has a missing color
+beyond the agreements. Its total probability, summed over all such
+pairs, is therefore \(O(\eta)\).
+
+Fix one projection. If the largest word mass in a cell is \(h_u\),
+the ordered mass of pairs of different words there is at least
+\(w_u(w_u-h_u)\). Since \(w_u\ge1/(2r)\) for small \(\eta\), keeping
+only a largest word in each cell loses \(O(\eta)\) mass. No two
+of the surviving words can agree in any \(d\) columns, as the mass
+of such a pair would be bounded below by a positive constant.
+The \(r\) words consequently form an index-one array.
+\end{proof}
+
+\begin{corollary}\label{cor:graphs}
+For sufficiently small \(\eta>0\) and sufficiently large
+\(n\) depending on \(\eta,s,q,\mathbf H\), suppose
+\[
+ \log F_{\mathbf H}(G)\ge(\sQ-\eta)n^2/2 .
+\]
+Changing \(O(\eta n^2)\) adjacencies makes \(G\) complete
+\(r\)-partite with part sizes \(n/r+O(\sqrt\eta\,n)\).
+Changing \(O(\sqrt\eta\,n^2)\) adjacencies suffices to obtain
+\(T_r(n)\). The orders of both error terms are best possible.
+\end{corollary}
+
+\begin{proof}
+Apply the graph container theorem of Saxton and Thomason
+\cite[Theorem~2.3(a)--(c)]{ST} separately for each \(H_a\).
+There are \(\exp(o(n^2))\) containers for the \(H_a\)-free graphs,
+each having \(o(n^{|V(H_a)|})\) copies of \(H_a\). Here one first
+prescribes a fixed copy density and then takes a diagonal sequence.
+Each container also has \(o(n^{q+1})\) copies of \(K_{q+1}\).
+Indeed a positive density of cliques gives a positive homomorphism
+density of every fixed complete \((q+1)\)-partite blowup of the
+clique. Replacing one vertex by \(h\) independent copies raises
+the conditional number of choices, normalized by \(n\), to the
+\(h\)-th power, so Jensen's inequality at each replacement
+bounds the new homomorphism density below by the \(h\)-th power
+of the old. Take \(h=|V(H_a)|\). The blowup contains \(H_a\),
+and noninjective maps have vanishing proportion. The graph removal
+lemma \cite{Fox} therefore makes every container \(K_{q+1}\)-free
+by deleting \(o(n^2)\) edges.
+
+For each valid coloring choose a container for each color.
+Some \(s\)-tuple covers \(\exp((\sQ-\eta-o(1))n^2/2)\) or more
+colorings. Restrict it to \(G\) and make the indicated deletions.
+On each pair keep just the colors whose containers still include
+the pair. This is a feasible pattern. On the \(o(n^2)\) pairs
+affected by deletions we may upper bound the number of choices by
+\(s\), and on every other pair by the list size or one, whichever
+is larger. Hence its uniform entropy is at least \(\sQ-\eta-o(1)\).
+The same count with Proposition~\ref{prop:max} yields the upper
+bound in \eqref{eq:ent} directly. A balanced blowup of the array
+gives the matching lower bound by independent choices.
+
+Apply Theorem~\ref{thm:stable}. Outside the exceptional vertices,
+any edge within a row must be among the deleted pairs. Every absent
+cross edge has strict list containment. Assign the exceptional
+vertices arbitrarily to parts and change their incident edges as
+needed. This costs \(O(\eta n^2)\) edits in all. Moving
+\(O(\sqrt\eta\,n)\) vertices balances the sizes.
+
+For sharpness of the balanced conclusion, take \(r\mid n\) and
+move \(h=\lfloor u\sqrt\eta\,n\rfloor\) vertices from one part to
+another in \(T_r(n)\). Each pattern has constant row sum of log
+list sizes by the projection identities, so the loss in its log
+count is \(O(h^2)\). A small fixed \(u>0\) suffices. At least
+\(2(n/r)h\) total degree change is needed to restore regularity.
+For the first conclusion, between
+parts of size \(n/r\), delete \(h'=\lfloor v\eta n\rfloor\)
+edge-disjoint perfect matchings, with \(v>0\) a small constant.
+The log count from one array decreases by at most
+\(h'(n/r)\log s\). Each deleted edge, together with another vertex in
+the first part still joined to the second endpoint, forms a triple
+with exactly one edge. There are \(h'(n/r)(n/r-h')\) such triples.
+A complete multipartite graph has none, and one edit meets at most
+\(n-2\) triples.
+\end{proof}
+
+
+\section{Exact structure for edge-critical forbidden graphs}\label{sec:exact}
+
+We continue with the array hypothesis. For each color \(a\) let
+\(H_a\) have chromatic number \(q+1\) and have an edge whose removal
+lowers this number to \(q\). Write \(\mathbf H=(H_1,\ldots,H_s)\),
+\(f(G)=F_{\mathbf H}(G)\) and \(f(n)=\max_{|G|=n}f(G)\).
+The letters \(i,j\) index the \(r\) array rows. Write \(\calP\)
+for the finite set of distinct optimal array patterns on \([r]\),
+with colors labeled. In this section \(Q=\sQ\).
+
+A partition \(X=(X_1,\ldots,X_r)\) of the host into independent
+sets allows
+\begin{equation}\label{eq:T}
+ T(G,X)=\sum_{\phi\in\calP}\prod_{i<j}
+                   |\phi(i,j)|^{e_G(X_i,X_j)}
+\end{equation}
+choices, counted with multiplicity over the patterns. Here
+\(e_G(U,W)\) counts edges between disjoint vertex sets.
+Every choice is valid because each color is \(q\)-partite.
+
+\begin{theorem}\label{thm:transfer}
+There exists \(\xi>0\), depending on the fixed parameters and the
+forbidden graphs, such that the following holds for all sufficiently
+large \(n\). Suppose
+\[
+ D_G=Q n^2/2-\log f(G)\le \xi n .
+\]
+Then the relation on vertices of having more than \(n/(2r)\)
+common nonneighbors, counting each vertex as its own nonneighbor,
+is an equivalence relation. Its classes \(X_1,\ldots,X_r\) are
+independent. If \(b\) cross edges are absent, then
+\begin{align}
+ b\log 2+\frac A2\sum_i (|X_i|-n/r)^2
+   &\le D_G+\log(2|\calP|),\label{eq:struct}\\
+ f(G)&=T(G,X)(1+O(e^{-\xi n})),\label{eq:perfect}
+\end{align}
+where \(A=\binom sd a_d\). In particular every sufficiently large
+extremal graph is complete \(r\)-partite, with bounded deviations
+from equal sizes.
+\end{theorem}
+
+The theorem controls a range of graphs whose counts may be
+exponentially smaller than the maximum. The prescribed partition is
+recovered from the host itself. This avoids paying separately for
+many possible assignments of the exceptional vertices in
+Theorem~\ref{thm:stable}. The proof adapts the one- and two-vertex
+deletion method of Alon, Balogh, Keevash and Sudakov
+\cite[Section~3]{ABKS}. A new issue for the array patterns is that
+the forbidden color of a pair can depend on several different
+partitions of the same vertex set. We use the extension proposition
+to assign a row to each individual vertex before testing pairs.
+
+\subsection{Density between the reference classes}
+
+For \(\alpha,\tau>0\), call a labeled partition
+\(V_1,\ldots,V_r\) and an array pattern \(\phi\) a reference for
+a coloring of \(G\) if the following conditions hold.
+\begin{itemize}
+\item Each class size differs from \(n/r\) by at most \(\alpha n\),
+and \(G\) differs from the complete graph across these classes
+by at most \(\alpha n^2\) adjacencies.
+\item For every \(i\ne j\), \(a\in\phi(i,j)\),
+\(U\subseteq V_i,\ W\subseteq V_j\) with \(|U|,|W|\ge\tau n\),
+the number of edges of color \(a\) between \(U,W\) is at least
+\(|U||W|/(2s)\).
+\end{itemize}
+
+\begin{lemma}\label{lem:reference}
+For fixed \(\alpha,\tau>0\) there is \(\omega>0\) such that on
+every sufficiently large host the number of valid colorings
+having no reference is at most \(\exp(Qn^2/2-\omega n^2)\).
+\end{lemma}
+
+\begin{proof}
+Use the container tuples from the proof of
+Corollary~\ref{cor:graphs}. For a tuple that covers any valid
+coloring, the initial lists on edges of \(G\) are nonempty.
+A tuple whose cleaned pattern has entropy below \(Q-\eta\)
+covers at most \(\exp((Q-\eta+o(1))n^2/2)\) colorings.
+Choose \(\eta>0\) small enough in terms of \(\alpha,\tau,s,q\).
+For any remaining tuple, Theorem~\ref{thm:stable} gives a partition
+meeting the first condition, with all but \(O(\eta n^2)+o(n^2)\)
+pairs having exactly the array lists in the initial tuple
+restricted to \(G\). This counts also the pairs incident with
+exceptional vertices and those affected by cleaning.
+
+Choose a color independently and uniformly from each initial edge
+list. For fixed \(i,j,a,U,W\) as above, at least three quarters of
+the pairs in \(U\times W\) have the array list. The expected number
+of \(a\)-edges is at least \(3|U||W|/(4s)\). A Chernoff bound gives
+failure probability \(\exp(-\Omega(\tau^2 n^2/s))\).
+There are at most \(r^2s\,4^n\) tests, and the total product of
+list sizes for this tuple is at most \(\exp((Q+o(1))n^2/2)\).
+Sum over the \(\exp(o(n^2))\) tuples.
+\end{proof}
+
+We also need a bound on how many reference partitions one host
+can have. For \(\alpha\) sufficiently small, any two partitions
+meeting the first condition differ on \(O_r(\alpha n)\) vertices
+after a permutation. In fact, in a part of size \(u\) of the first
+partition let the largest intersection with a part of the second
+have size \(w\). The pairs in that part separated by the second
+partition number at least \(u(u-w)/2\), and there are at most
+\(2\alpha n^2\) disagreements in total. Thus \(u-w=O_r(\alpha n)\).
+The largest intersections lie in distinct second parts by their
+sizes. Relative to one such partition, choosing the exceptional
+vertices and their new parts gives at most
+\(\exp(\sigma(\alpha)n)\) labeled partitions for large \(n\),
+where \(\sigma(\alpha)\to0\) as \(\alpha\to0\).
+
+\subsection{The two local tests}
+
+Fix \(0<\theta<1/(20r)\), and then choose \(\beta>0\) sufficiently
+small. Let \(h=\max_a |V(H_a)|\). Take \(\tau\) sufficiently small
+depending on \(\beta,q,s,h\). The following consequence of the
+second reference condition will be used twice. Given one set of
+size at least \(\beta n\) from each of \(q\) reference classes whose
+symbols in column \(a\) are all different, these sets contain a
+complete \(q\)-partite graph of color \(a\) with \(h\) vertices in
+each part. Indeed, choose the vertices one at a time, retaining
+at least a \(1/(4s)\) fraction of the current candidates in every
+other part at each choice. For any one other part, fewer than
+\(\tau n\) candidates fail this requirement by the density condition.
+Taking \(q\tau<\beta(4s)^{-qh}/2\) leaves a choice even after
+excluding previously used vertices, for large \(n\).
+
+For a vertex \(v\) define
+\[
+ L_v(i)=\{a:v\text{ has at least }\beta n
+                \text{ neighbors of color }a\text{ in }V_i\}.
+\]
+In each column \(a\) there is a symbol for which \(a\) occurs in
+none of the lists on rows with this symbol. Otherwise take one
+such neighborhood for each of the \(q\) symbols and apply the
+preceding embedding. Together with \(v\) this contains \(H_a\).
+Indeed, in a proper \(q\)-coloring of \(H_a\) with a critical edge
+deleted, its endpoints share a class. Map one endpoint to \(v\)
+and the remaining vertices to the \(q\) sets according to that
+coloring. Thus the lists give a feasible extension. By
+Proposition~\ref{prop:ext} and finiteness, either they equal
+\(\phi(j,i)\) for all \(i\) for an individual row \(j\), or
+\begin{equation}\label{eq:localgap}
+ \frac1r\sum_i\log\max\{1,|L_v(i)|\}\le Q-\nu
+\end{equation}
+for a fixed \(\nu>0\). In the first case call \(j\) the type of \(v\).
+It is unique since the only empty list is at \(j\).
+
+A vertex passes the first test if it has a type \(j\) and misses
+at most \(\theta n\) vertices outside \(V_j\).
+For a fixed reference, a fixed \(v\), and any fixed coloring off
+\(v\), the number of ways to color its incident edges so that it
+fails the test is at most \(\exp((Q-\nu_1)n)\) for a fixed
+\(\nu_1>0\). Here and in the next test the bounds count only
+extensions for which the specified reference works.
+To verify the bound, guess the lists \(L_v(i)\) in at most
+\(2^{sr}\) ways. At most \(sr\beta n\) edges take a color outside
+these lists. Specifying their positions and colors costs at most
+\(\exp(\lambda(\beta)n)\) possibilities for large \(n\), with
+\(\lambda(\beta)\to0\), by summing
+\(\binom nj s^j\) for \(j\le sr\beta n\).
+All remaining choices have log count bounded by \(n\) times the
+left side of \eqref{eq:localgap}, plus \(r\alpha n\log s\).
+For a typed vertex one can further subtract \(\log2\) for every
+missing cross neighbor, since each cross list has size at least two.
+The resulting deficit is at least
+\(\min(\nu,\theta\log2)n\) before the error terms.
+
+Suppose every vertex passes. The second test requires that every
+edge \(vw\), of color \(a\) say, have endpoints whose types differ
+in column \(a\). If this fails, let \(z\) be their common symbol
+in this column. For each of the other \(q-1\) symbols choose one
+reference class with that symbol. In at least one of these classes
+there are fewer than \(\beta n\) common neighbors of \(v,w\) in
+color \(a\). Otherwise use the common neighborhoods and any
+reference class of symbol \(z\) with \(v,w\) removed as the \(q\)
+sets in the embedding. Map the endpoints of the critical edge
+to \(v,w\) and the rest of their class to the set of symbol \(z\).
+This embeds \(H_a\) in color \(a\).
+
+For this fixed pair and reference, conditional on the coloring off
+the pair, the failing extensions number at most
+\(\exp((2Q-\nu_2)n)\) for some \(\nu_2>0\).
+Indeed, guess the types, the edge color, the class with few common
+neighbors, and the exceptional positions and colors for each vertex
+as before. The ordinary incident edges have at most
+\(\exp(2Qn+2r\alpha n\log s)\) choices before imposing the common
+neighborhood condition. In the selected class at least
+\[
+ (1/r-\alpha-2\theta-2sr\beta)n-2\ \ge\ n/(2r)
+\]
+positions have both ordinary edges present with \(a\) in both
+lists. Under independent uniform list choices each is a common
+neighbor of color \(a\) with probability at least \(1/s^2\).
+For \(\beta<1/(4rs^2)\) a Chernoff bound gives a factor at most
+\(\exp(-n/(16rs^2))\). Choices of the types, the color and the
+class cost a bounded factor.
+
+We fix the constants as follows.
+Take \(\zeta=\min\{\nu,\theta\log2,1/(16rs^2)\}\).
+Choose \(\beta\) small enough that \(2\lambda(\beta)<\zeta/8\)
+and \(s\beta<1/(20r)\), with the preceding numerical restrictions.
+Choose \(\tau\) as above, then \(\alpha\) small enough that
+\(2r\alpha\log s+\sigma(\alpha)<\zeta/8\).
+The bounded factors, the polynomial choices of vertices, and the
+reference choices are then absorbed with a loss of at least
+\(\zeta n/2\) in both tests for large \(n\).
+
+\subsection{Recovery of the host and the recursion}
+
+If both tests pass, vertices with the same type are independent
+and every edge follows its array list. A vertex of type \(i\) misses
+all but at most \(s\beta n\) vertices in \(V_i\) and at most
+\(\theta n\) outside. Two vertices of the same type therefore
+have more than \(n/(2r)\) common nonneighbors. Two of different
+types have at most \(2\theta n\). All types occur, since otherwise
+the host is \((r-1)\)-partite, contradicting the first reference
+condition and Turán's theorem for sufficiently small \(\alpha\).
+The type partition is thus a function of the host alone, up to
+relabeling. It follows that all colorings that pass both tests for
+some reference are counted by a single sum \eqref{eq:T}.
+
+We give the counting argument in detail to separate the bounds
+for all hosts from the eventual extremal conclusion. Call a coloring
+exceptional if it has no reference passing both tests. Put
+\(f(0)=1\). For some \(\gamma>0\), the number of exceptional
+colorings on any \(n\)-vertex host is at most
+\begin{equation}\label{eq:rec}
+ e^{Qn^2/2-\omega n^2}
+ + e^{(Q-\gamma)n} f(n-1)
+ + e^{(2Q-\gamma)n} f(n-2)
+\end{equation}
+for all sufficiently large \(n\). The first term is
+Lemma~\ref{lem:reference}. For each remaining coloring, choose
+a failing vertex or pair, first count the valid coloring on the
+other vertices, and use the conditional bounds above. The count
+of possible references depends only on the fixed host.
+
+If there is a passing coloring, each summand of \eqref{eq:T}
+is at most \(\exp(Qn^2/2)\), by the entropy bound applied to
+the part sizes. Consequently \(u_n=f(n)\exp(-Qn^2/2)\) satisfies
+\[
+ u_n\le|\calP|+e^{-\omega n^2}
+                  +e^{2Q-\gamma n}(u_{n-1}+u_{n-2}).
+\]
+For large \(n\) the sum of the last two coefficients is at most
+\(1/2\), so induction gives \(\sup_n u_n<\infty\). Inserting this
+back into \eqref{eq:rec} shows that the exceptional contribution
+is at most \(\exp(Qn^2/2-3\xi n)\) for a sufficiently small
+fixed \(\xi>0\). For \(D_G\le\xi n\) a passing coloring exists and
+\(f(G)\le T(G,X)/(1-e^{-2\xi n})\). We finish the proof of
+Theorem~\ref{thm:transfer} using the quadratic identity below.
+
+
+\subsection{The quadratic form on part sizes}
+
+For \(\phi\in\calP\), let \(K_\phi\) be the matrix with
+entries \(g(j)\), where \(j\) counts the coordinates in which the
+two rows agree. Its diagonal entries are \(L=\log s\). For
+\(J\subseteq[s]\) let \(\calC_J\) be the partition of \([r]\)
+by projection onto \(J\). If \(z\) is a vector indexed by the rows,
+put \(z(C)=\sum_{x\in C}z_x\). By \eqref{eq:minorant},
+\begin{equation}\label{eq:quad}
+ z^{\mathsf T}K_\phi z
+ =\sum_{i=1}^d a_i\sum_{|J|=i}\sum_{C\in\calC_J} z(C)^2
+ \ \ge\ A\|z\|_2^2,\qquad A=\binom sd a_d>0 .
+\end{equation}
+Each row sum is \(r(L-\sQ)\), since every projection onto \(i\le d\)
+coordinates has equal fibers of size \(r/q^i\).
+
+Write \(n=pr+t\), choosing \(p\in\ZZ\) with \(-r/2\le t\le r/2\).
+For \(z\in\ZZ^r\) with \(\sum z_x=t\) let \(z^\circ=z-(t/r)\one\).
+On the complete multipartite graph with part sizes \(m=p\one+z\) the log count for this pattern is
+\begin{equation}\label{eq:count}
+ \frac12 m^{\mathsf T}(L\one\one^{\mathsf T}-K_\phi)m
+ =\frac12\sQ n^2-\frac12(z^\circ)^{\mathsf T}K_\phi z^\circ .
+\end{equation}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:transfer}]
+Every absent cross edge divides the count for the corresponding
+complete multipartite graph by at least two in each summand.
+Consequently \eqref{eq:quad} and \eqref{eq:count} give
+\[
+ T(G,X)\le|\calP|\exp\left(Qn^2/2-b\log2
+                   -\tfrac A2\sum_i(|X_i|-n/r)^2\right).
+\]
+The upper bound on \(f(G)\) just proved gives \eqref{eq:struct}.
+In particular the parts have sizes \(n/r+O(\sqrt n)\) and
+\(b=O(n)\). For distinct patterns there is a pair of rows on which
+the first list is not contained in the second. Indeed, for each
+color the number of pairs carrying it is fixed. There are
+\(\Omega(n^2)\) edges across this pair. Common colorings lose a
+factor at most \(1-1/s\) per edge relative to the first pattern.
+By a union bound over the finite set of patterns, the number of
+distinct colorings in \eqref{eq:T} is therefore at least
+\((1-e^{-\Omega(n^2)})T(G,X)\). This proves \eqref{eq:perfect}.
+
+The balanced sizes give \(D_G=O(1)\) as an upper bound on the
+deficit of an extremal graph, by \eqref{eq:count} with a single
+pattern. Hence every extremal graph has part sizes \(n/r+O(1)\).
+If a cross edge is missing, completing the graph at least doubles
+every summand of \eqref{eq:T}. The same overlap estimate on the
+completed graph and \eqref{eq:perfect} contradict extremality.
+\end{proof}
+
+\section{The leading factor and the integer part sizes}\label{sec:round}
+
+Keep the notation \(n=pr+t\) and \(m=p\one+z\) of \eqref{eq:count}.
+Let \(z_*\) have \(|t|\) entries of sign \(t\) and all others zero.
+This gives the balanced graph. Put \(S_*=\|z_*^\circ\|_2^2
+=|t|(1-|t|/r)\).
+
+\begin{proposition}\label{prop:finite}
+The constants in \eqref{eq:factor} are given by
+\[
+ C_t=\max_{\substack{z\in\ZZ^r,\ \sum z_x=t\\
+                      \|z^\circ\|_2^2\le L S_*/A}}
+  \sum_{\phi\in\calP}
+        \exp\bigl(-\tfrac12(z^\circ)^{\mathsf T}K_\phi z^\circ\bigr).
+\]
+For all sufficiently large \(n\), every extremal graph has its part
+sizes among these maximizing vectors \(p\one+z\).
+\end{proposition}
+
+\begin{proof}
+Write \(W(z)\) for the displayed sum. It is invariant under all
+coordinate permutations. For a fixed pattern and a random permutation
+of \(z_*^\circ\), the expected quadratic form is at most \(L S_*\),
+because the off-diagonal entries of \(K_\phi\) are nonnegative and the
+expected product of two distinct coordinates is
+\(-S_*/(r(r-1))\). Jensen's inequality gives
+\(W(z_*)\ge|\calP|e^{-L S_*/2}\). On the other hand,
+\eqref{eq:quad} gives \(W(z)\le|\calP|e^{-A\|z^\circ\|_2^2/2}\).
+This proves the radius bound, as well as a fixed multiplicative
+gap to every nonmaximizer by discreteness and decay at infinity.
+
+For any fixed maximizing vector, the corresponding graph exists
+for all sufficiently large \(n\) in its residue class. Its
+colorings counted by \eqref{eq:T} overlap by a fraction at most
+\(e^{-\Omega(n^2)}\), as in the proof of Theorem~\ref{thm:transfer}.
+This gives the lower bound in \eqref{eq:factor}. For an extremal
+graph \eqref{eq:perfect} gives the matching upper bound from the
+sum over patterns, with relative error \(O(e^{-\xi n})\).
+The fixed gap excludes nonmaximizers for large \(n\).
+\end{proof}
+
+For example, when \(r\mid n\), the formula gives \(C_0=|\calP|\)
+and the unique extremal graph is \(T_r(n)\). To compare vectors
+in other residue classes one can use rational arithmetic.
+Indeed at fixed \(t\), for each pattern the summand in \(W(z)\)
+is proportional by a common factor to
+\begin{equation}\label{eq:weights}
+ w_\phi(z)=\exp\left(-\sum_{i=1}^d a_i
+       \sum_{|J|=i}\sum_{C\in\calC_J}\binom{z(C)}2\right),
+ \qquad \binom u2=\frac{u(u-1)}2\quad(u\in\ZZ).
+\end{equation}
+This follows from \eqref{eq:quad} and the common row sum.
+For \(i<d\), \(a_i\) is the logarithm of a rational number.
+The \(d\)-th term combines to \(A\sum_x\binom{z_x}2\), with \(A\)
+also the logarithm of a rational number. The radius bound can
+likewise be compared after clearing denominators and exponentiating.
+
+\subsection{A linear range of balanced residues}
+
+The following argument gives uniform control when the number of
+extra vertices is small compared with the alphabet size. Its main
+point is to handle negative entries of \(z\). A negative entry
+can cancel some of the pair costs within a projection cell.
+We remove the costs of all cells meeting such an entry and bound
+the effect on a uniformly placed set of ones.
+
+\begin{proposition}\label{prop:round}
+One may take \(c_s=\min\{1/(16L),A/(64L)\}\) in
+Theorem~\ref{thm:main}.
+\end{proposition}
+
+\begin{proof}
+The symmetry \(z\mapsto-z\) allows \(0\le t\le c_s q\).
+For each fixed \(\phi\), average \eqref{eq:weights} over all
+permutations of \(z\), writing the average as \(\overline w(z)\).
+We show \(\overline w(z)<\overline w(z_*)\) whenever \(z\)
+is not a permutation of \(z_*\). Summing this comparison over
+patterns works because \(\calP\) is permutation invariant.
+
+Put \(D=\sum_x\binom{z_x}2\), a positive integer for an unbalanced
+vector. Since all integer binomial terms in \eqref{eq:weights} are
+nonnegative, \(\overline w(z)\le e^{-AD}\).
+Let \(Z_j\) be the mean weight of the indicator of a uniformly random
+\(j\)-set of rows. Two distinct random rows agree on a nonempty
+projection of order \(i\le d\) with probability
+\((r/q^i-1)/(r-1)\le1/q\). Thus by Jensen,
+\(Z_t=\overline w(z_*)\ge\exp(-Lt^2/(2q))\).
+It suffices to treat
+\[
+ 1\le D\le Lt^2/(2Aq)\le t/128 .
+\]
+
+Call entries outside \(\{0,1\}\) exceptional. Their number \(h\)
+is at most \(D\), and their total absolute value is at most \(2D\).
+The number \(m\) of ones therefore satisfies \(|m-t|\le2D\)
+and \(m\le2t\). Condition on the positions and values of the
+exceptional entries. In the terms of order \(i<d\) discard the
+cost of every cell containing an exceptional position. All other
+cells see only the ordinary ones. Denote by \(Z'_j\) the mean
+weight of a uniform \(j\)-set on all \(r\) rows with these lower
+order costs discarded. The actual set of \(m\) ones avoids all
+\(h\) exceptional positions. The conditional average is therefore
+at most
+\begin{equation}\label{eq:holes}
+ e^{-AD}\frac{\binom rm}{\binom{r-h}m}Z'_m
+ \le \exp(-AD+4mh/r)Z'_m .
+\end{equation}
+The ratio bound follows by taking logarithms of the product of
+\(m\) factors \(1+h/(r-h-j)\), \(0\le j<m\), since \(m+h<r/2\).
+
+For either set of costs and \(1\le j\le2t\), adding a random unused
+row to any \((j-1)\)-set incurs expected cost at most
+\((j-1)Lr/(q(r-j+1))\le2Lj/q\). Indeed each old row shares a given
+cell with at most \(r/q\) rows and the coefficients over all projections
+sum to \(L\). Jensen's inequality and nonnegativity give
+\begin{equation}\label{eq:insert}
+ e^{-2Lj/q} Z_{j-1}\le Z_j\le Z_{j-1}
+\end{equation}
+and the identical bounds for \(Z'_j\).
+
+Give each \(m\)-set probability proportional to its weight for the
+discarded-cost model. The probability that it contains a specified
+pair is at most
+\[
+ \frac{m(m-1)}{r(r-1)}\frac{Z'_{m-2}}{Z'_m}.
+\]
+To see this, delete the pair. The weight can only increase, and
+the possible remainders form a subfamily of all \((m-2)\)-sets.
+By \eqref{eq:insert} the ratio is at most \(e^{4Lm/q}\).
+It follows that the expected number of pairs within each discarded
+cell, of size at most \(r/q\), is at most
+\((m/q)^2e^{4Lm/q}\le 2(m/q)^2\).
+There are at most \(h\) discarded cells per projection. Restoring
+their costs and applying Jensen under this weighted probability
+measure gives
+\[
+ Z_m\ge Z'_m\exp(-2Lh m^2/q^2).
+\]
+Combining \eqref{eq:holes} and \eqref{eq:insert} now gives
+\[
+ \log\frac{\overline w(z)}{Z_t}
+ \le -AD+4mh/r+2Lhm^2/q^2+4LtD/q
+ \le (-A+16Lc_s)D<0 .
+\]
+In the last bound we used \(r\ge q^2,\ q\ge2,\ m\le2t,\ h\le D\),
+and \(L>1\). This proves the proposition and completes
+Theorem~\ref{thm:main} and the corresponding assertions of Theorem~\ref{thm:critical}.
+\end{proof}
+
+\section{Four and five colors with no monochromatic five-clique}
+\label{sec:k5}
+
+We now prove Theorem~\ref{thm:k5}. Take \(q=4\) and \(s=4,5\).
+The field construction in Section~1 gives an array of strength
+two in each case. For five colors, the \(5\cdot3=15\) other points
+agreeing with a fixed point in one coordinate exhaust the other
+rows. Every off-diagonal list has size four. All summands of the
+perfect coloring count are \(4^{e(G)}\) on the complete \(16\)-partite
+graph \(G\). Their sum has a unique maximum at the balanced sizes.
+
+\subsection{The four unused lines}
+
+For four colors a row has twelve neighbors sharing one coordinate
+and three others sharing none. When \(x,y\) share no coordinate,
+for each ordered pair of different columns \(i,j\) there is a unique
+row with symbols \(x_i,y_j\) in these columns. These twelve rows
+are distinct, since any one of them agrees with each of \(x,y\)
+in exactly one column. Thus \(x\) and \(y\) have the same twelve
+neighbors. The relation of sharing no column, with equality added,
+is consequently an equivalence relation with four classes of size
+four. Denote the partition by \(\mathcal U\). It is the unique
+possible fifth column up to relabeling of the symbols. Indeed a block
+has four distinct symbols in each of the first four columns.
+
+Each pair in a block of \(\mathcal U\) has four choices and every
+other pair of distinct rows has three. Under uniform choice from
+all labeled optimal patterns, \(\mathcal U\) is uniform over the
+partitions into four blocks of size four, by permutation symmetry.
+Write \(u=m-(n/16)\one\), \(S=\sum_x u_x^2\), and
+\[
+ B=\sum_{U\in\mathcal U} u(U)^2,\qquad b=\log(4/3).
+\]
+On ignoring factors common to all size vectors, the sum over
+patterns becomes
+\begin{equation}\label{eq:four}
+ H(u)=\EE\exp\left(-\tfrac12(\log 4)S+\tfrac12 bB\right).
+\end{equation}
+Indeed the log count for a given partition is
+\(\tfrac12(\log3)n^2-\tfrac12(\log4)\sum m_x^2+
+\tfrac12 b\sum_U m(U)^2\).
+
+\begin{lemma}\label{lem:moments}
+For a uniform partition as above,
+\[
+ 0\le B\le4S,\qquad \EE B=\frac45S,\qquad
+ \EE B^2=\frac{92}{91}S^2-\frac{192}{455}\sum_x u_x^4\le S^2.
+\]
+\end{lemma}
+
+\begin{proof}
+The pointwise bound is Cauchy's inequality. Write
+\(B=S+2C\), where \(C=\sum_{x<y}u_xu_y I_{xy}\) and \(I_{xy}\)
+indicates membership in the same block.
+Since \(\EE I_{xy}=1/5\) and \(\sum u_x=0\), we have
+\(\EE C=-S/10\).
+Two pairs with one common point both contribute with probability
+\((1/5)(2/14)=1/35\). For disjoint pairs the probability is
+\[
+ \frac15\frac{2\cdot1+3\cdot4\cdot3}{14\cdot13}=\frac{19}{455}.
+\]
+Put \(U_4=\sum_x u_x^4\). The sums of the products of the coefficients
+\(u_xu_y\), over a repeated pair, two incident pairs and two disjoint
+pairs, with distinct pairs taken in unordered order, are respectively
+\[
+ \frac{S^2-U_4}{2},\qquad U_4-\frac{S^2}{2},\qquad
+ \frac{3S^2}{8}-\frac{3U_4}{4}.
+\]
+The middle formula follows by summing
+\(u_x^2(u_x^2-S/2)\) over the common vertex. The last follows
+by squaring \(\sum_{x<y}u_xu_y=-S/2\) and subtracting the other two
+contributions. Using these three sums in \(\EE C^2\), with a factor
+two on the last two, proves the identity. Finally \(U_4\ge S^2/16\).
+\end{proof}
+
+Let \(u_*\) be the balanced centered vector and
+\(S_*=\|u_*\|^2\le4\). Any other multiset of part sizes has
+\(S\ge S_*+2\), since moving one vertex from a largest to a smallest
+part while their difference is at least two decreases the sum of
+squares by at least two. Put \(R=B/S\) for the unbalanced vector.
+The coefficient \(\log4-bR\) is positive even at \(R=4\).
+In \eqref{eq:four} we can therefore replace \(S\) by \(S_*+2\)
+while keeping \(R\) fixed for an upper bound.
+For \(v=b(S_*+2)/2\), the power series and Lemma~\ref{lem:moments}
+give
+\[
+ \EE e^{vR}\le 1+\tfrac45v+
+       \frac{e^{4v}-1-4v}{16}
+ =\frac{15}{16}+\frac{11}{20}v+\frac{e^{4v}}{16},
+\]
+using \(R^j\le4^{j-2}R^2\) for \(j\ge2\).
+Jensen's inequality in the balanced case now yields
+\[
+ \frac{H(u)}{H(u_*)}\le
+ \frac14 e^{-2bS_*/5}
+ \left(\frac{15}{16}+\frac{11}{20}v+\frac{e^{4v}}{16}\right)
+ <\frac34 .
+\]
+For the last step \(v\le3b<0.9\), and
+\(e^{4v-2bS_*/5}\le(4/3)^{11}<24\).
+Thus the balanced vector is the unique maximizing multiset.
+Proposition~\ref{prop:finite} finishes the proof of
+Theorem~\ref{thm:k5}.
+
+\subsection{The labeled multiplicity and the counts}
+
+The number of labeled optimal patterns for either \(s\) is
+\(16!/48\). To see this, choose the first two ordered partitions
+as the rows and columns of a grid in \(16!/(4!)^2\) ways, ignoring
+symbol labels. Fix an ordering of each axis. The third partition
+is a Latin square up to renaming its entries, so normalize its
+first row to the identity. The other rows are derangements.
+If one is a four-cycle, the first two selected rows are, after
+conjugation, the shifts by zero and one modulo four. The remaining
+available entries form a single eight-cycle in the bipartite graph
+of columns and symbols. Its two perfect matchings are the shifts by
+two and three. The resulting cyclic square admits no transversal,
+as the sum of the symbols along a transversal would be both
+\(0\) and \(2\) modulo four. A fourth partition would supply four
+transversals.
+
+Thus the other rows are the three double transpositions in any of
+six orders. This is the addition table of \(\mathbb F_2^2\) up to
+reordering. Every permutation of its four points is affine, since
+there are \(4\cdot6=24\) affine bijections. A transversal
+\(x\mapsto Mx+v\) requires both \(M\) and \(I+M\) invertible.
+On the three nonzero vectors \(M\) must therefore act as one of
+the two three-cycles. For a fixed \(M\), the four translations
+partition the square. The two choices of \(M\) have invertible
+difference, since they disagree on every nonzero vector, so their
+transversals intersect. There are exactly two choices of the fourth
+partition. This gives \(16!\cdot6\cdot2/(4!)^2=16!/48\), and
+the fifth partition, when needed, is forced.
+
+Let \(m_x\) now be the balanced sizes and \(E=e(T_{16}(n))\).
+For some \(c>0\) we obtain
+\begin{align*}
+ F_{5,4}(n)&=\frac{16!}{48}\,4^E(1+O(e^{-cn})),\\
+ F_{4,4}(n)&=\frac{16!}{48}\,3^E
+  \EE_{\mathcal U}\left[(4/3)^{
+       \sum_{U\in\mathcal U}\sum_{\{x,y\}\subset U}m_xm_y}\right]
+ (1+O(e^{-cn})).
+\end{align*}
+The same two formulas hold with \(F_{\mathbf H}\) for the corresponding
+edge-critical tuples in Theorem~\ref{thm:critical}.
+For instance, at \(n=16p\) the last expectation is
+\((4/3)^{24p^2}\).
+
+\section{Several vertex-disjoint forbidden copies}\label{sec:packing}
+
+A critical edge was used to force all but an exponentially small
+fraction of the colorings into one host partition. The argument also
+determines the next term when a bounded number of disjoint copies
+is allowed. It is important here that several colors can use the
+same exceptional vertex. For four colors and two forbidden copies
+of \(K_5\), a single exceptional vertex and a pair of exceptional
+vertices give the same linear term. We will resolve this tie.
+
+Keep \(s,q,d,r\) and the array hypothesis of Theorem~\ref{thm:main},
+and write \(Q=\sQ\). Let each \(H_a\) be edge-critical of chromatic
+number \(q+1\). For nonnegative integers \(k_a\) let \(f_{\mathbf k}(G)\)
+count colorings in which color \(a\) has no \(k_a+1\) vertex-disjoint
+copies of \(H_a\). Let \(f_{\mathbf k}(n)\) be the maximum over hosts
+of order \(n\). The parameters are fixed as \(n\) grows.
+
+\subsection{Patterns with exceptional vertices}
+
+For a labeled array pattern \(\phi\in\calP\) fix representatives
+\(x_i\in[q]^s\) for the rows \(i\in[r]\). A configuration consists
+of this pattern, \(\ell\) labeled exceptional vertices, and, for each
+such vertex \(u\), a nonempty subset \(A_u\subseteq[s]\) and
+symbols \(w_{ua}\in[q]\) for \(a\notin A_u\). We require
+\(|\{u:a\in A_u\}|\le k_a\), so \(\ell\le\sum_a k_a\).
+Give \(u\) the following lists to the ordinary rows and the other
+exceptional vertices.
+\begin{align}
+ L_u(i)&=A_u\cup\{a\notin A_u:x_{ia}\ne w_{ua}\},
+       \label{eq:link}\\
+ L_{uv}&=A_u\cup A_v\cup
+ \{a\notin A_u\cup A_v:w_{ua}\ne w_{va}\} . \label{eq:center}
+\end{align}
+These lists are nonempty. All choices from the lists and \(\phi\)
+are valid, since deleting the at most \(k_a\) vertices with
+\(a\in A_u\) leaves color \(a\) \(q\)-partite.
+
+For a configuration \(P\) put
+\[
+ h_u=\frac1r\sum_i\log |L_u(i)|,\qquad
+ \lambda(P)=\sum_{u=1}^{\ell}(h_u-Q),\qquad
+ \Lambda=\max_P\lambda(P).
+\]
+Let \(\mathcal D_\ell\) consist of configurations with
+\(\lambda(P)=\Lambda\), counting identical lists on all pairs only
+once. Every maximizing configuration uses exactly \(k_a\) slots
+in each color \(a\). Indeed if a slot is unused, add a vertex
+with \(A_u=\{a\}\), taking the other symbols from an existing row.
+Its list on that row has size one, and at least one other row
+agrees in column \(a\). Every such other row gains a choice.
+This strictly increases \(\lambda(P)\).
+
+\begin{lemma}\label{lem:full}
+In every maximizing configuration, \(|L_u(i)|\ge2\) for all \(u,i\).
+\end{lemma}
+
+\begin{proof}
+Only \(A_u=\{a\}\) requires consideration. On the other \(p=s-1\)
+columns write \(j\) for the number of agreements of a random row
+with the prescribed symbols. For \(i\le d\) the binomial moments
+are \(\EE\binom ji=\binom pi q^{-i}\).
+In particular \(\EE P_0(j)\) is fixed for the polynomial
+\(P_0(j)=\sum_{i=1}^d a_i\binom ji\) of \eqref{eq:minorant}.
+For \(d\le j\le p\),
+\[
+ \frac{g(j)-P_0(j)}{\binom jd}
+ = b_d-a_d+\sum_{i=d+1}^j b_i\frac{\binom ji}{\binom jd}
+\]
+is strictly increasing. This follows from \(b_i>0\) and
+\(\binom ji/\binom jd=\binom{j-d}{i-d}/\binom id\) for \(i>d\).
+Here \(p>d\) by Lemma~\ref{lem:coeff}. If the prescription is
+the projection of a row, all the positive weight in the \(d\)-th
+binomial moment is at \(j=p\). Otherwise it is entirely at \(j<p\).
+The latter choice is possible since \(q^p>q^d\), and it gives
+strictly smaller \(\EE g(j)\), hence strictly larger \(h_u\).
+So no maximizing prescription is a row projection.
+\end{proof}
+
+For \(P\in\mathcal D_\ell\) let
+\[
+ B_{P,i}=\sum_u\log |L_u(i)|,\qquad
+ J_P=\prod_{u<v}|L_{uv}|.
+\]
+For \(t\in\ZZ/r\ZZ\), let \(\mathcal L_{\ell,t}\) consist of the
+vectors \(y\in\RR^r\) with sum zero whose coordinates all belong
+to \(\ZZ-(t-\ell)/r\). Define
+\begin{equation}\label{eq:constant2}
+ C^{\mathbf k}_t=
+ \max_{\substack{\ell:\mathcal D_\ell\ne\varnothing\\
+                  y\in\mathcal L_{\ell,t}}}
+ \ \sum_{P\in\mathcal D_\ell}
+ J_P\exp\left(
+ -\ell\Lambda-\frac{Q\ell^2}2+B_P\cdot y
+                    -\frac12 y^{\mathsf T}K_\phi y\right).
+\end{equation}
+The pattern \(\phi\) in a summand is the one in \(P\). By
+\eqref{eq:quad} this is a finite calculation. For example, if \(M\)
+bounds the lengths \(\|B_P\|_2\) and \(J\) is the sum of \(J_P\)
+over all maximizing configurations, then the objective is at most
+\(J\exp(M\|y\|_2-A\|y\|_2^2/2)\). Compare this with any one positive
+candidate to bound the search radius.
+
+\begin{theorem}\label{thm:packing}
+For some \(c>0\),
+\[
+ f_{\mathbf k}(n)=C^{\mathbf k}_{n\bmod r}
+           \exp(Qn^2/2+\Lambda n)(1+O(e^{-cn})).
+\]
+In every sufficiently large extremal graph, the vertices of degree
+greater than \(n-n/(2r)\) form a set \(U\) of size
+\(\ell\le\sum_a k_a\). All edges from \(U\) to its complement are
+present. The complement of \(U\) induces a complete \(r\)-partite
+graph with part sizes \((n-\ell)/r+y_i\), where \((\ell,y)\)
+maximizes \eqref{eq:constant2}. Any missing edge \(uv\) in \(U\)
+has \(|L_{uv}|=1\) in every \(P\in\mathcal D_\ell\).
+\end{theorem}
+
+\begin{proof}
+For a lower bound, take a maximizing pair in \eqref{eq:constant2}
+and an \(r\)-partite graph with the indicated part sizes, joined
+completely to a clique of size \(\ell\). The log count for one
+configuration is
+\[
+ \frac{Q(n-\ell)^2}{2}-\frac12 y^{\mathsf T}K_\phi y+
+ (n-\ell)(\Lambda+\ell Q)+B_P\cdot y+\log J_P .
+\]
+This is precisely the corresponding term after exponentiation
+and extraction of \(\exp(Qn^2/2+\Lambda n)\).
+Distinct configurations have exponentially small overlap. This was
+already proved for different ordinary patterns. When the ordinary
+patterns agree, the link lists determine \(A_u\) by intersection
+over \(i\), and then \(w_{ua}\) by the omitted class of each
+\(a\notin A_u\). Hence distinct configurations differ on a link
+list. Their sums of log link sizes are equal, so in either direction
+some link fails to be contained in the other. That link has
+\(\Omega(n)\) edges. This proves the lower bound including its error.
+
+For the upper bound we show that, up to an additive error
+\(\exp(Qn^2/2+\Lambda n-\Omega(n))\) on any fixed host, all colorings
+follow maximizing configurations with the same exceptional set
+and ordinary partition. We give the details because a choice of a
+bounded exceptional set could otherwise cost a polynomial factor.
+
+\medskip
+\noindent\textit{Exhaustion of the color allowances.}
+Use Lemma~\ref{lem:reference} with the forbidden graphs now the
+disjoint unions of \(k_a+1\) copies of \(H_a\).
+Its proof requires only chromatic number \(q+1\).
+Choose \(\beta,\tau,\alpha\) as in Section~\ref{sec:exact},
+allowing them to decrease as specified below. For a coloring with
+a reference, put \(a\in A_v\) if \(v\) has at least \(\beta n\)
+neighbors of color \(a\) in some reference part for each of
+the \(q\) symbols in column \(a\).
+For each \(v\) with \(a\in A_v\), the one-vertex embedding in
+Section~\ref{sec:exact} gives a copy of \(H_a\) centered at \(v\),
+avoiding any prescribed bounded set of other vertices. This uses
+neighborhoods of size at least \(\beta n/2\) after exclusions,
+which is ensured by decreasing \(\tau\). These copies can be chosen
+successively, reserving the other centers in a selected set of at most \(k_a+1\) centers. Thus
+\(U_a=\{v:a\in A_v\}\) has size at most \(k_a\), and if equality
+holds the graph off \(U_a\) contains no \(H_a\) in color \(a\).
+Indeed, a copy there could be reserved while choosing the \(k_a\)
+others.
+
+Let \(U=\bigcup_a U_a\). For every \(u\in U\) and \(a\notin A_u\)
+choose a missing symbol \(w_{ua}\), meaning that in each part
+with that symbol there are fewer than \(\beta n\) neighbors in
+color \(a\). All but at most \(sr\beta n\) incident edges per
+vertex follow \eqref{eq:link}. For vertices outside \(U\) there
+are corresponding lists with \(A_v=\varnothing\), of mean log
+size at most \(Q\) by Proposition~\ref{prop:ext}, counting an
+empty list as one.
+
+Off \(U\), take the union \(W\) of the vertices in one maximal
+packing of \(H_a\) in each color \(a\). Its size is at most
+\(\sum_a k_a |V(H_a)|\). Off \(U\cup W\), the coloring avoids
+each single \(H_a\). Write \(b_0=|U\cup W|\).
+There are \(O(\exp(Q(n-b_0)^2/2))\) possibilities on the remaining
+host by Section~\ref{sec:exact}. Given the reference, the special
+vertices and their symbols, the edges incident to \(U\cup W\)
+have at most
+\[
+ \exp\bigl((b_0 Q+\lambda(P)+\epsilon)n\bigr)
+\]
+choices, for arbitrarily small fixed \(\epsilon>0\) and all
+sufficiently large \(n\). This is the same list count as in the
+first local test, applied a bounded number of times. The error in
+the exponent divided by \(n\) is at most
+\(b_0(r\alpha\log s+\lambda(\beta))+o(1)\), using the exceptional
+position bound there. The choices of vertices and symbols are
+polynomial in \(n\) and the reference costs at most
+\(\exp(\sigma(\alpha)n)\) times a constant.
+
+The finite set of configuration gains has a positive gap below its
+maximum whenever suboptimal gains occur. Taking the errors smaller
+than this gap shows that, outside the stated additive error,
+\(\lambda(P)=\Lambda\). All allowances are therefore exhausted.
+In particular the graph off \(U\), called the core, already avoids
+each single \(H_a\) and \(W\) is empty.
+
+\medskip
+\noindent\textit{Passage to the core partition.}
+Put \(N=n-\ell\). By the last link count with \(W\) empty, colorings
+whose core contributes at most
+\(\exp(QN^2/2-\xi N)\) possibilities are negligible, taking
+\(\epsilon,\sigma(\alpha)\) sufficiently small compared with
+\(\xi\) of Theorem~\ref{thm:transfer}. This assertion applies to
+any such subfamily of core colorings for each fixed core host.
+We can thus assume the core meets Theorem~\ref{thm:transfer}.
+We may discard its exceptional colorings by \eqref{eq:rec} and
+its consequence. The core is now colored by an array \(\phi\)
+on its canonical partition \(X_i\), with
+\(|X_i|=N/r+O(\sqrt N)\) and \(O(N)\) missing cross edges.
+
+For any small fixed \(\tau'>0\) we can also impose the reference
+density condition between the \(X_i\) with threshold \(\tau' n\).
+The excluded choices are bounded by
+\(\exp(QN^2/2-\Omega(N^2))\) using independent uniform choices
+from the core lists as in Lemma~\ref{lem:reference}. We emphasize
+that this array and partition may differ from the original reference.
+
+For \(u\in U\) and \(a\notin A_u\), there is a missing symbol
+relative to this new array with any fixed small threshold
+\(\beta'n\), provided \(\tau'\) is sufficiently small.
+Otherwise the one-vertex embedding gives a copy of \(H_a\) off
+\(U_a\), already excluded by saturation. Choose such symbols
+afresh. The same list count, now with an \(O(\sqrt n)\) part-size
+error and no need to count the old references, forces the new
+configuration to maximize \(\lambda(P)\) as well. Here and below
+\(\beta'\) is chosen small enough to absorb the bounded number
+of exceptional position costs.
+
+\medskip
+\noindent\textit{Exact link lists.}
+Fix \(\theta<1/(20r)\). We may assume fewer than \(\theta n\)
+edges are absent across the core parts and from \(U\) to the core
+in total. Indeed each missing edge costs at least a factor two in
+the product bound by Lemma~\ref{lem:full} and the core list sizes.
+The full product on these pairs is bounded by
+\(\exp(Qn^2/2+\Lambda n+O(\sqrt n))\) by the size bounds above.
+The extra factor for specifying and coloring the at most
+\(sr\beta'n\) off-list edges per exceptional vertex is at most
+\(\exp(\ell\lambda(\beta')n)\), with the same function as in the
+local tests. Thus \(\theta n\) missing edges give the required
+exponential loss for small enough \(\beta'\).
+
+Suppose an edge from \(u\in U\) to \(x\in X_i\) has a forbidden
+color \(a\notin L_u(i)\), or an edge \(uv\) in \(U\) has a color
+\(a\notin L_{uv}\). The endpoints lie outside \(U_a\) and have the
+same prescribed symbol for \(a\). In one core class of another
+symbol they must have fewer than \(\beta'n\) common neighbors of
+color \(a\). Otherwise the two-vertex embedding in the second
+local test gives \(H_a\) off \(U_a\). For fixed exceptional positions,
+at least \(n/(2r)\) ordinary common positions in that class have
+color \(a\) in both lists, by the bounds on missing edges and the
+choice of \(\beta'\). The independent product count therefore
+loses a factor at most \(\exp(-n/(16rs^2))\) by the same Chernoff
+bound. This estimate is made in the full product space after using
+density to deduce the common-neighborhood restriction. It requires
+no independence conditional on density. Taking
+\(\ell\lambda(\beta')\) less than half the smaller of
+\(\theta\log2\) and \(1/(16rs^2)\), and absorbing the polynomial
+choices of the offending edge and the bounded configurations,
+gives the stated additive error.
+
+\medskip
+\noindent\textit{Recovery and comparison.}
+All remaining colorings have the same exceptional set, since
+precisely its vertices have degree greater than \(n-n/(2r)\).
+Indeed these vertices miss at most \(\theta n+\ell\) neighbors,
+whereas each core vertex misses its entire class, counting itself.
+The core partition is then determined by
+Theorem~\ref{thm:transfer}. Use any fixed ordering of the exceptional
+vertices and classes. Summing the configuration products now gives
+the upper bound in \eqref{eq:constant2} with the claimed exponential
+error, without a factor counting orderings.
+
+There are finitely many residues and a positive gap to nonmaximizing
+choices of \((\ell,y)\) by the quadratic decay. Thus on an extremal
+host the indicated pair is maximizing. An absent core or link edge
+would divide every product by at least two. An absent exceptional
+edge with two or more permitted colors in some maximizing
+configuration would reduce at least one positive summand by a fixed
+factor. There are only finitely many maximizing choices, so the
+lower bound precludes both losses.
+\end{proof}
+
+\subsection{Two disjoint copies in four colors}
+
+Write \(G\vee H\) for the join obtained by adding all edges
+between disjoint graphs \(G,H\).
+
+\begin{theorem}\label{thm:double}
+Let \(H_1,\ldots,H_4\) be edge-critical graphs of chromatic number
+five. For all sufficiently large \(n\), the unique graph maximizing
+the number of four-colorings with no two vertex-disjoint copies of
+\(H_a\) in color \(a\), for every \(a\), is
+\[
+ K_2\vee T_{16}(n-2).
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(s=q=4\) and \(k_a=1\) for all four colors. The sets \(A_u\)
+in a maximizing configuration partition the colors. If \(|A_u|=j\),
+let \(G_j\) be the best possible value of \(16(h_u-Q)\).
+Using \(16Q=12\log3+3\log4\), one obtains
+\[
+\begin{array}{c|c|c}
+ j &\text{numbers of lists of sizes }2,3,4&G_j\\ \hline
+ 1&(3,6,7)&11\log2-6\log3\\
+ 2&(1,6,9)&13\log2-6\log3\\
+ 3&(0,4,12)&18\log2-8\log3\\
+ 4&(0,0,16)&26\log2-12\log3
+\end{array}
+\]
+Indeed, three prescribed lines for \(j=1\) are nonconcurrent
+by Lemma~\ref{lem:full}, so have three distinct pair intersections.
+For \(j=2\) two lines meet in one point. The remaining cases use
+one or zero lines. Since \(G_4=2G_2>G_3+G_1\) and
+\(G_2>2G_1\), the only candidates are a single exceptional vertex
+or two vertices each assigned two colors. In particular
+\(\Lambda=\log4-Q\).
+
+With one exceptional vertex the constant in \eqref{eq:constant2}
+is at most \(|\calP|e^{-\Lambda-Q/2}\), since the link size is
+always four. With two there are \(6\cdot16^2\) choices per ordinary
+pattern, by choosing the two colors for the first vertex and the
+two prescribed symbols at each vertex. The edge between them
+has four choices. Take the balanced sizes on the core and average
+over row permutations. The linear term then has mean zero and the
+expected quadratic form is at most \(4\log4\), as in
+Proposition~\ref{prop:finite}. Jensen gives a constant at least
+\[
+ |\calP|\, 6144\exp(-2\Lambda-2Q-2\log4)
+ >|\calP|\exp(-\Lambda-Q/2).
+\]
+Thus two vertices are necessary. They are adjacent and joined to
+all core vertices by Theorem~\ref{thm:packing}.
+
+It remains to compare the core sizes. Use the notation \(u,S,B,b\)
+of Section~\ref{sec:k5} for the core of size \(n-2\), and put
+\(c_0=\log(9/8)\). For a fixed ordinary pattern and a fixed
+assignment of the two pairs of colors, the four prescribed lines
+are independent uniform lines, one in each of the four directions.
+Let \(X\) be the sum of their four \(u\)-sums and \(Y\) the sum
+of the two values of \(u\) at the intersections of the paired
+lines. The linear term \(B_P\cdot u\) in \eqref{eq:constant2}
+is \(-bX-c_0Y\). Indeed a first agreement changes four choices to
+three, and two agreements leave two choices, with
+\(2b+c_0=\log2\).
+
+Both \(X\) and \(Y\) have mean zero. Set \(T=S-B/4\).
+The sum of \(u(L')^2\) over the sixteen lines \(L'\) in the
+four directions is \(4S-B=4T\). To verify this, add in the four
+unused lines and count every pair of distinct points once and
+each diagonal five times, using \(\sum u_i=0\).
+For a centered variable supported on finitely many values with
+range length \(l\), the log moment generating function at \(z\)
+is at most \(z^2l^2/8\). Indeed its second derivative is the
+variance under exponential tilting, at most \(l^2/4\), and its
+value and first derivative at zero vanish. The squared range of
+a list of numbers is at most twice their sum of squares. Applying
+these bounds independently to the four lines and then to the two
+independent uniform intersection points gives
+\[
+ \log\EE e^{zX}\le z^2 T,\qquad
+ \log\EE e^{zY}\le z^2 S/2 .
+\]
+The two variables need not be independent. Hölder's inequality
+with exponents \(D/b,\sqrt2D/c_0\), where \(D=b+c_0/\sqrt2\),
+yields
+\[
+ \log\EE e^{-bX-c_0Y}
+ \le Db\,T+(Dc_0/\sqrt2)S
+ \le 0.108\,T+0.031\,S .
+\]
+Jensen gives the lower bound one for the expectation.
+
+After removing common factors, the sum for the balanced sizes
+is thus bounded below by \(H(u_*)\) of \eqref{eq:four}. For any
+other multiset it is bounded above by
+\[
+ \EE\exp(-L'S/2+b'B/2),\qquad
+ L'=\log4-0.278,\quad b'=b-0.054 .
+\]
+Since \(L'>4b'\), the moment calculation of
+Lemma~\ref{lem:moments} applies with \(v'=b'(S_*+2)/2\).
+Dividing by the balanced lower bound gives at most
+\[
+ \exp\left(-L'+(0.278-4b/5)S_*/2\right)
+ \left(\frac{15}{16}+\frac{11v'}{20}+\frac{e^{4v'}}{16}\right)<1 .
+\]
+Indeed \(S_*\le4\), the first factor is less than \(e^{-1}\),
+\(v'<0.702\) and \(e^{4v'}<17\). This proves strict optimality of
+the balanced core for every residue.
+\end{proof}
+
+\subsection{Two disjoint copies in five colors}
+
+\begin{theorem}\label{thm:doublefive}
+The conclusion of Theorem~\ref{thm:double} also holds for five
+colors, with an edge-critical graph \(H_a\) of chromatic number
+five prescribed for each \(a\).
+\end{theorem}
+
+\begin{proof}
+Now \(s=5,\ q=4,\ k_a=1\). Write
+\[
+ b'=\log(5/4),\qquad c'=\log(16/15),\qquad
+ B'=16\log5-15\log4 .
+\]
+A vertex assigned \(j\) free colors prescribes \(p=5-j\) lines.
+Since the number \(z\) of agreements is at most four, positivity
+of the differences in \eqref{eq:beta} gives
+\(g(z)\ge b'z+c'\binom z2\), with equality precisely for \(z\le2\).
+Over the sixteen rows the first two binomial moments, taken as
+sums, are \(4p\) and \(\binom p2\). Consequently
+\[
+ 16(h_u-Q)\le U_j:=B'-4p b'-\binom p2 c'.
+\]
+For \(j=2\) this bound is attained by choosing three nonconcurrent
+lines, and for \(j=3\) it is always attained.
+
+The sequence \(U_j\) is strictly concave in \(j\). For a fixed
+number \(\ell\) of exceptional vertices the sum of the upper bounds
+is largest when the free sets have sizes differing by at most one.
+For \(\ell=1,\ldots,5\) the resulting upper bounds for \(16\Lambda\)
+within each class, respectively, are
+\[
+ U_5,\quad U_2+U_3,\quad 2U_2+U_1,\quad U_2+3U_1,\quad 5U_1 .
+\]
+They lie respectively in
+\((4.95,4.96),(5.19,5.20),(5.16,5.18),(5.08,5.09),(4.99,5.00)\),
+by the log series in Lemma~\ref{lem:coeff}. Thus the unique split
+is \(2+3\). Its two vertices are joined to one another and to
+every ordinary vertex by Theorem~\ref{thm:packing}.
+
+For this split, fix the ordinary pattern and the free colors.
+Choose five independent uniform lines, one of each direction,
+and condition on nonconcurrence of the triple. This event has
+probability \(3/4\), since the first two lines meet in one point.
+It gives the uniform distribution on maximizing prescriptions.
+Using \(u,S\) for the centered core sizes and their squared norm
+as before, let \(X\) be the sum of the five line sums. Let \(Y\)
+be the sum of the three values of \(u\) at the pairwise intersections
+within the triple and the value at the intersection in the other
+pair. On the conditioning event the linear term in
+\eqref{eq:constant2} is \(-b'X-c'Y\).
+
+Before conditioning, the same range estimates as in
+Theorem~\ref{thm:double} give
+\[
+ \log\EE e^{zX}\le z^2 S,\qquad
+ \log\EE e^{zY}\le \tfrac52 z^2 S .
+\]
+Indeed all five directions together have squared line sums totaling
+\(4S\). Each intersection is uniform on the rows, giving an
+individual log moment bound \(z^2S/4\). Hölder with exponents
+\(3,3,3\) gives \(9z^2S/4\) for the three intersections, and the
+fourth is independent of these. A further application of Hölder,
+with reciprocal exponents proportional to \(b'\) and
+\(\sqrt{5/2}\,c'\), gives
+\[
+ \log\EE\exp(-b'X-c'Y)
+ \le (b'+\sqrt{5/2}\,c')^2 S < 0.107 S
+ \quad(S>0).
+\]
+Conditioning increases the upper bound on the expectation by at
+most a factor \(4/3\). For balanced sizes the corresponding
+expectation, averaged over all row permutations, is at least one
+by Jensen's inequality, since the linear term has mean zero.
+
+The ordinary lists all have size four. The ratio of the sum for
+any unbalanced vector to that for the balanced one is therefore
+at most
+\[
+ \frac43\exp\left(-\frac{\log4}{2}(S-S_*)+0.107S\right)
+ \le \frac13\exp(6\cdot0.107)<1,
+\]
+using \(S\ge S_*+2\) and \(S_*\le4\). This finishes the proof.
+\end{proof}
+
+\section{Unions of nearly extremal graphs}\label{sec:union}
+
+Pikhurko and Staden \cite[Problem~6.2]{PS} ask how large \(b>0\)
+can be if two \(K_5\)-free graphs with at least
+\((3/2-b)n^2/2\) edges in total must have at most
+\(15n^2/32+o(n^2)\) edges in their union.
+A bound with an error linear in the two edge deficits sufficed for
+the coloring problem. We now remove the error in a neighborhood
+of the Turán densities. We obtain an admissible \(b=1/2116\).
+The sharp threshold lies below \(1/72\). More generally, the threshold is of order \(R^{-2}\), where
+\(R\) is the product of the clique parameters. Both constants
+are independent of the number of graphs.
+
+Let \(G_1,\ldots,G_m\) be graphs on a common finite probability
+space \((\Omega,\mu)\) with positive atom masses, where \(m\ge2\) and \(G_a\) is
+\(K_{q_a+1}\)-free, \(q_a\ge2\). With \(X,Y\) independent samples,
+write
+\[
+ R=\prod_{a=1}^m q_a,\quad
+ \delta_a=\PP(XY\notin E(G_a))-1/q_a,\quad
+ \Delta=\sum_a\delta_a,\quad
+ M=\PP\bigl(XY\notin E(\textstyle\bigcup_a G_a)\bigr).
+\]
+Diagonal pairs count as nonedges, as in Section~\ref{sec:vertex}.
+
+\begin{theorem}\label{thm:union}
+If
+\[
+ \Delta\le \frac{1}{36R^2},
+\]
+then \(M\ge 1/R\). For \(m=2\) and \(q_1=q_2=4\) the hypothesis
+can be relaxed to \(\Delta\le1/2116\). At equality in the conclusion, the union is
+complete \(R\)-partite with equal class masses.
+For every choice of \(q_1,\ldots,q_m\), the assertion fails for
+every threshold greater than \(4/R^2\), even asymptotically on
+uniform spaces. In the case \(m=2,\ q_1=q_2=4\) it already fails
+at \(\Delta=10778/777924\).
+\end{theorem}
+
+\begin{proof}
+For each \(a\), take a partition into \(q_a\) classes minimizing the
+ordered mass \(I_a\) of internal \(G_a\)-edges. Empty classes are
+allowed. By the weighted form of Füredi's bound, \(I_a\le\delta_a\).
+If \(e_a\) is the \emph{unordered} mass of missing \(G_a\)-edges
+between classes and \(p_{aj}\) are the class masses, then
+\[
+ 2e_a=\delta_a+I_a-\sum_j(p_{aj}-1/q_a)^2\le2\delta_a .
+\]
+Put \(t_a=\sqrt{e_a}\).
+We need the following two facts about a single partition.
+
+\begin{enumerate}
+\item For every vertex, its \(G_a\)-neighbors in its own class
+have mass at most \(t_a\).
+\item For any internal \(G_a\)-edge, some other class contains
+common \(G_a\)-neighbors of its endpoints of mass at most \(t_a\).
+\end{enumerate}
+Indeed, from sets of mass greater than \(t_a\) in distinct classes
+we can select a \(G_a\)-clique meeting every set. Sample one point
+from each set with the conditional law. The probability of a
+missing edge is at most the sum of the missing masses between
+the sets divided by the corresponding products of set masses.
+This is less than one since \(e_a\le t_a^2\), with the zero case
+immediate. By minimality of \(I_a\), each vertex has at least as
+much neighbor mass in any other class as in its own, as is seen
+by moving that vertex. A violation of the first fact would give a
+\(q_a\)-clique in its neighborhood. A violation of the second would
+give a \((q_a-1)\)-clique in the common neighborhood, again impossible.
+
+Refine all partitions simultaneously into \(R\) cells, including
+empty cells. Let their masses be \(x_i\) and put
+\(V=\sum_i(x_i-1/R)^2\). For a vertex \(v\) denote by \(d(v)\) its
+neighbor mass in its own cell in the union and by \(c(v)\) its
+nonneighbor mass outside its cell in the union. Set
+\(I=\EE d(X)\), \(C=\EE c(X)\). We have
+\[
+ M=1/R+V-I+C,\qquad I\le\sum_a I_a\le\Delta .
+\]
+Suppose \(M\le1/R\), so \(C+V\le I\). If \(I=0\) the assertion
+including the equality case follows. Assume \(I>0\).
+
+\medskip
+\noindent\textit{The total mass of missing edges.}
+Put \(u_0=\sqrt\Delta>0\), \(E=\sum_a e_a\). We will use a
+slightly stronger estimate than \(E\le\Delta\). For each \(a\) let \(m_a\)
+be its smallest class mass. Since the class deviations sum to zero,
+the squared deviation of any one class is at most
+\((q_a-1)/q_a\) times the sum of the squared deviations. Hence
+\[
+ \frac1{q_a}-m_a+t_a
+ \le \sqrt{\frac{q_a-1}{q_a}\sum_j(p_{aj}-1/q_a)^2}+\sqrt{e_a}
+ \le \sqrt{(3-2/q_a)\delta_a} .
+\]
+Here we used \(2e_a+\sum_j(p_{aj}-1/q_a)^2\le 2\delta_a\).
+In the general case, \(q_a\le R/2\), so \(1/q_a\ge12u_0\).
+In the special case \(q_a=4\), \(u_0\le1/46\) and
+\(\sqrt{5/2}<8/5\). In either case \(m_a-t_a\ge(99/10)u_0\).
+
+Let \(D_a(v)\) denote the mass of the \(G_a\)-nonneighbors of
+\(v\) outside its own \(a\)-class. Every \(G_a\)-edge inside
+one \(a\)-class has endpoint sum of \(D_a\) at least \(m_a-t_a\)
+by the second fact. Integrating over all such ordered edges and
+using the first fact and \(\EE D_a(X)=2e_a\) gives
+\[
+ I_a(m_a-t_a)\le4t_a e_a .
+\]
+Initially \(t_a\le u_0\), so \(I_a\le (40/99)e_a\le e_a/2\).
+The inequality \(2e_a\le \delta_a+I_a\) now gives \(e_a\le2\delta_a/3\).
+Substituting this back gives
+\(I_a\le(40/99)\sqrt{2/3}\, e_a\le e_a/3\), and hence
+\(I\le E/3\) and \(E\le 3\Delta/5\).
+
+\medskip
+\noindent\textit{A bound independent of the number of graphs.}
+First suppose \(1/R\ge 6u_0\). Put \(t=\sqrt E>0\). The least cell
+mass \(x_{\min}\) satisfies
+\[
+ x_{\min}\ge 1/R-\sqrt V\ge (6-1/\sqrt5)u_0>7t .
+\]
+Let \(W\) consist of the vertices with \(D_a(v)\le 2t\) for every
+\(a\), and put \(U=\Omega\setminus W\) and \(B=\mu(U)\).
+As \(\sum_a\EE D_a(X)=2E\), we have \(B\le t\).
+The set \(W\) has no edge internal to any single \(G_a\)-partition
+in that color, since the endpoint sum of \(D_a\) would have to be
+at least \(m_a-t_a>4t\).
+
+For \(v\in U\), write \(B_v\) for the mass of \(U\) in its cell
+and \(d_W(v)\) for its union neighbor mass in that cell within
+\(W\). An index \(a\) is active at \(v\) if \(v\) has a
+\(G_a\)-neighbor in \(W\) within its own \(a\)-class. Suppose
+there are \(l\ge1\) active indices. Then
+\[
+ d_W(v)\le \sum_{a\ {\rm active}} t_a\le\sqrt l\,t .
+\]
+For each active \(a\), choose such a neighbor. By the second fact
+there is another \(a\)-class in which the two vertices have
+common \(G_a\)-neighbor mass at most \(t_a\). The chosen neighbor
+misses mass at most \(2t\) outside its own class, so the
+\(G_a\)-neighbor mass of \(v\) in that other class is at most
+\(t_a+2t\).
+
+Change only coordinate \(a\) of the cell of \(v\) to this other
+class. The \(l\) new cells are distinct and disjoint from the
+original cell. In their union at most \(B-B_v\) mass is in \(U\).
+Points of \(W\) in the cell chosen for \(a\) are nonneighbors
+of \(v\), neighbors in \(G_a\), or neighbors in another graph
+\(G_b\) within the original \(b\)-class. The last possibility
+requires \(b\) active. Over all the new cells it accounts for
+mass at most \(\sum_{b\ {\rm active}} t_b-d_W(v)\), since the
+neighbors in the original cell already use at least \(d_W(v)\)
+of this allowance. Thus
+\[
+ l x_{\min}\le B-B_v+c(v)+2lt+2\sqrt l\,t-d_W(v).
+\]
+Since \(5l\ge3\sqrt l+2\), it follows that
+\(c(v)>2d_W(v)+2B_v\).
+
+Integrate this inequality over vertices with an active index.
+Its integral bounds both orders of all internal union edges
+with at least one such endpoint. The remaining internal edges must have both endpoints
+in \(U\) with no active index. For any such edge of \(G_a\) change
+only coordinate \(a\) to the class in the second fact. The resulting
+cell contains more than \(6t\) mass of \(W\). Within it neither
+endpoint has a neighbor in \(W\) in any other graph, and their
+common \(G_a\)-neighbors have mass at most \(t_a\). Thus
+\(c(v)+c(v')>5t\) on each remaining edge \(vv'\). Integrating over
+these ordered edges charges each endpoint at most \(2B\) times
+its \(c\)-value, as the opposite endpoint belongs to \(U\).
+Since \(2B<5t\), the integral of \(c\) on these inactive vertices
+exceeds the ordered mass of the remaining edges whenever it is
+positive. In all, \(I>0\) would give \(C>I\), a contradiction.
+
+\medskip
+\noindent\textit{Two graphs excluding \(K_5\).}
+Now suppose \(m=2\), \(q_1=q_2=4\), and \(u_0\le1/46\).
+We can sharpen the bound by charging missing pairs separately
+in the two coordinates. Put \(w=V/I\in[0,1]\). Assign each internal union edge to one
+graph containing it. Let \(d_a(v)\) be the neighbor mass of \(v\)
+along edges assigned to \(a\), and \(c_a(v)\) its union nonneighbor
+mass in cells differing from its own \emph{only} in coordinate \(a\).
+Then
+\[
+ \sum_a d_a(v)=d(v),\qquad d_a(v)\le t_a,\qquad
+ \sum_a c_a(v)\le c(v).
+\]
+For \(d_a(v)>0\) put \(h_a(v)=c_a(v)/d_a(v)\), and set it to zero
+otherwise. Choose an ordered internal edge with probability
+proportional to its product weight. The expectation of \(h_a\)
+at one endpoint, using the assigned index, is
+\(\sum_a\EE[d_a(X)h_a(X)]/I\le C/I\). Fix such an edge \(uv\)
+of index \(a\) with
+\[
+ h_a(u)+h_a(v)\le 2C/I\le 2(1-w).
+\]
+
+Change just the \(a\)-th coordinate of the cell of \(u,v\) to the
+class in the second fact. The resulting cell has mass at least
+\(1/R-\sqrt V\). Its common \(G_a\)-neighbors of \(u,v\) have
+mass at most \(t_a\). Each remaining point fails to be a
+\(G_a\)-neighbor of at least one endpoint. There it either
+contributes to \(c_a\) or is joined in another \(G_b\), within
+the endpoint's own \(b\)-class. By the first fact we obtain
+\begin{align}
+ \frac1R
+ &\le \sqrt V+t_a+c_a(u)+c_a(v)+2\sum_{b\ne a}t_b\nonumber\\
+ &\le \sqrt{w I}+(3-2w)t_a+2\sum_{b\ne a}t_b\nonumber\\
+ &\le \sqrt{w I}+\sqrt{(3-2w)^2+4(m-1)}\,\sqrt E .\label{eq:unionsum}
+\end{align}
+The last line uses Cauchy's inequality.
+The function \(\sqrt{(3-2w)^2+4}\) is convex, being the norm of
+an affine function. Bounding it by the chord between zero and one
+in \eqref{eq:unionsum} gives
+\begin{align*}
+ \frac1{16}
+ &\le \left(\sqrt{w/3}+\sqrt{13}-(\sqrt{13}-\sqrt5)w\right)\sqrt E\\
+ &\le \left(\sqrt{13}+\frac1{12(\sqrt{13}-\sqrt5)}\right)
+                      \sqrt{3\Delta/5}<\frac{46}{16}\sqrt\Delta.
+\end{align*}
+The second line follows by completing the square in \(\sqrt w\).
+This contradicts \(u_0\le1/46\).
+
+\medskip
+\noindent\textit{Examples above the threshold.}
+Start with the full grid
+\(\prod_a[q_a]\), with edges of \(G_a\) joining distinct symbols
+in position \(a\). Mark a square with first two coordinates in
+\(\{1,2\}\) and all others fixed at one. Remove one diagonal from
+\(G_1\) and the other from \(G_2\), leaving two complementary paths
+on the square. Add a point \(v\). In each of \(G_1,G_2\) join it
+to the endpoints of the deleted diagonal and to all points
+whose corresponding coordinate is outside \(\{1,2\}\).
+For \(a>2\) give \(v\) symbol one and use the original rule.
+In each of the first two graphs a clique containing \(v\) uses at
+most one endpoint of the deleted diagonal and at most \(q_a-2\)
+other vertices. The union is complete on the \(R+1\) points.
+Give \(v\) mass \(\epsilon\) and the other points equal masses.
+Then \(M=(1-\epsilon)^2/R+\epsilon^2<1/R\) for small positive
+\(\epsilon\), and \(\Delta\to4/R^2\). Rational masses and equal
+blowups give the assertion for arbitrarily large uniform examples.
+
+For the \(4\)-by-\(4\) grid give the marked points weight \(49\)
+each, the other eight points in their rows or columns weight \(58\)
+each, the four remaining points weight \(55\) each, and \(v\)
+weight \(2\). Divide by \(882\). The row weights before adding
+\(v\) are \(214,214,226,226\), as are the column weights.
+Thus
+\begin{align*}
+ 882^2 M &=4\cdot49^2+8\cdot58^2+4\cdot55^2+2^2=48620<882^2/16,\\
+ 882^2(\Delta+1/2)&=4(214^2+226^2)+4\cdot49^2\\
+ &\hspace{12mm}+8(2\cdot49+4\cdot58)+8=399740 .
+\end{align*}
+This gives \(\Delta=10778/777924<1/72\), as claimed.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section*{Acknowledgment}
+I asked for an ambitious choice of open problems and for successful
+arguments to be tested beyond the case that suggested them. Here
+the two instances of the conjecture for \(K_5\) led to the question
+of how the required array strength varies with the number of colors
+and how the optimal graph changes when disjoint copies are forbidden.
+Astra, an AI assistant from OpenAI, selected the conjecture, developed
+the proofs, checked the references and the integer calculations,
+and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ABKS}
+N. Alon, J. Balogh, P. Keevash and B. Sudakov,
+The number of edge colorings with no monochromatic cliques,
+\emph{J. Lond. Math. Soc.} \textbf{70} (2004), 273--288,
+\href{https://doi.org/10.1112/S0024610704005563}{doi:10.1112/S0024610704005563}.
+
+\bibitem{Fox}
+J. Fox, A new proof of the graph removal lemma,
+\emph{Ann. of Math.} \textbf{174} (2011), 561--579,
+\href{https://arxiv.org/abs/1006.1300}{arXiv:1006.1300}.
+
+\bibitem{Furedi}
+Z. Füredi, A proof of the stability of extremal graphs,
+Simonovits' stability from Szemerédi's regularity,
+\emph{J. Combin. Theory Ser. B} \textbf{115} (2015), 66--71,
+\href{https://arxiv.org/abs/1501.03129}{arXiv:1501.03129}.
+
+\bibitem{Keevash}
+P. Keevash, The existence of designs II,
+\href{https://arxiv.org/abs/1802.05900}{arXiv:1802.05900} (2018).
+
+\bibitem{PS}
+O. Pikhurko and K. Staden, Exact solutions to the
+Erdős--Rothschild problem,
+\emph{Forum Math. Sigma} \textbf{12} (2024), e8, 1--45,
+\href{https://doi.org/10.1017/fms.2023.117}{doi:10.1017/fms.2023.117}.
+
+\bibitem{PSY}
+O. Pikhurko, K. Staden and Z. B. Yilma,
+The Erdős--Rothschild problem on edge-colourings with forbidden
+monochromatic cliques, \emph{Math. Proc. Cambridge Philos. Soc.}
+\textbf{163} (2017), 341--356,
+\href{https://arxiv.org/abs/1605.05074}{arXiv:1605.05074}.
+
+\bibitem{PY}
+O. Pikhurko and Z. B. Yilma,
+The maximum number of \(K_3\)-free and \(K_4\)-free edge
+4-colorings, \emph{J. Lond. Math. Soc.} \textbf{85} (2012), 593--615.
+
+\bibitem{ST}
+D. Saxton and A. Thomason, Hypergraph containers,
+\emph{Invent. Math.} \textbf{201} (2015), 925--992,
+\href{https://arxiv.org/abs/1204.6595}{arXiv:1204.6595}.
+\end{thebibliography}
+\end{document}
